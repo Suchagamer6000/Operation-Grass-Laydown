@@ -433,6 +433,18 @@ k_people_end:
 align 4
 k_people_size: dd k_people_end - k_people
 
+; photographed surfaces and scanned props (tools/photo)
+global k_world, k_world_size, k_props, k_props_size
+align 16
+k_world: incbin "world.bin"
+k_world_end:
+align 16
+k_props: incbin "props.bin"
+k_props_end:
+align 4
+k_world_size: dd k_world_end-k_world
+k_props_size: dd k_props_end-k_props
+
 %if WIN == 0
 section .note.GNU-stack noalloc noexec nowrite progbits
 %endif

@@ -1,5 +1,5 @@
 #pragma once
-#include "mesh.h"
+#include "stamps.h"
 struct Box{ V3 mn,mx; u8 mat; u8 flags; }; // material uses Layer ids
 enum{ BX_PEN=1, BX_NOBULLET=2, BX_NOMOVE=4, BX_OCC=8, BX_RAGGED=16 }; // penetrable (wood/tin), ignored by bullets, ignored by feet, good occluder, broken outline (never hide things behind it)
 struct Hit{ float t=1e30f; V3 p,n; int box=-1; u8 mat=L_GRASS; bool any=false; };
@@ -15,7 +15,7 @@ struct World{
   std::vector<CoverPt> covers; std::vector<Post> posts; std::vector<V3> patrol; std::vector<V3> crates,barrels,interior,mgs; std::vector<float> mgYaw; std::vector<V3> spawnPts; struct Rack{V3 p;float yaw;int gun;bool lying=false;}; struct Stain{V3 p,n;float w,h,rot;int kind;float a;}; std::vector<Stain> stains; struct Blaze{V3 p;float size;}; std::vector<Blaze> blazes; struct Crater{float x,z,r,d;bool fresh;}; std::vector<Crater> craters; std::vector<int> mgKind; std::vector<V3> mount; // kind: 0 M60, 1 M40 recoilless, 2 Super Bazooka on a jeep; mount: where that weapon pivots
   V3 plane,rrMount; bool hasPlane=false;  std::vector<Rack> racks; // rifles left lying about
   struct Field{float x0,z0,x1,z1;int type;}; std::vector<Field> fields; std::vector<TreeI> trees; V3 flag, antenna; std::vector<V3> lamps;
-  std::vector<Vtx> v; std::vector<u32> i; std::vector<Chunk> chunks; std::vector<Box> occ; std::vector<Vtx> tv; std::vector<u32> ti; std::vector<Chunk> tchunks;
+  std::vector<Stamp> stamps; std::vector<Vtx> v; std::vector<u32> i; std::vector<Chunk> chunks; std::vector<Box> occ; std::vector<Vtx> tv; std::vector<u32> ti; std::vector<Chunk> tchunks;
   void build(int map,bool graphics,int leafy=2); // 0 Kestrel, 1 Kestrel small, 2 Grass Steel, 3-5 the Saigon campaign
   float height(float x,float z)const; V3 normalAt(float x,float z)const; void splat(float x,float z,float out[4])const; u8 ground(float x,float z)const;
   Hit ray(V3 o,V3 d,float tmax,bool bullets=true)const; bool los(V3 a,V3 b)const;
@@ -26,7 +26,7 @@ struct World{
   // navigation
   int nn=0; std::vector<u8> nav; bool walk(int x,int z)const{return x>=0&&z>=0&&x<nn&&z<nn&&nav[z*nn+x];} bool walkP(V3 p)const{return walk((int)floorf(p.x+half),(int)floorf(p.z+half));}
   bool navLine(V3 a,V3 b)const; bool path(V3 a,V3 b,std::vector<V3>&out); V3 nearestWalk(V3 p)const; int tn=0; std::vector<u8> tnav; bool tankFree(V3 p)const{int x=(int)floorf((p.x+half)*.5f),z=(int)floorf((p.z+half)*.5f);return x>=2&&z>=2&&x<tn-2&&z<tn-2&&tnav[z*tn+x];} void tankPath(V3 a,V3 b,std::vector<V3>&out)const;
- void dropMesh(){ std::vector<Vtx>().swap(v);std::vector<u32>().swap(i);std::vector<Vtx>().swap(tv);std::vector<u32>().swap(ti); } // the GPU has its own copy; the game only needs boxes, heights and paths
+ void dropMesh(){ std::vector<Vtx>().swap(v);std::vector<u32>().swap(i);std::vector<Vtx>().swap(tv);std::vector<u32>().swap(ti); std::vector<Stamp>().swap(stamps); } // the GPU has its own copy; the game only needs boxes, heights and paths
  private:
   std::vector<float> gc; std::vector<int> from,stamp; int stampN=0; mutable std::vector<int> qstamp; 
   void bakeAO(); void finish(Mesh&solid,Mesh&cut,Mesh&detail);

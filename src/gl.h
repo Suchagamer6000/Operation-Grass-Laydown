@@ -62,7 +62,8 @@
  X(BINDATTRIBLOCATION,BindAttribLocation) \
  X(VERTEXATTRIB4F,VertexAttrib4f) \
  X(MULTIDRAWELEMENTSBASEVERTEX,MultiDrawElementsBaseVertex) \
- X(COMPRESSEDTEXSUBIMAGE3D,CompressedTexSubImage3D)
+ X(COMPRESSEDTEXSUBIMAGE3D,CompressedTexSubImage3D) \
+ X(DRAWELEMENTSINSTANCEDBASEVERTEX,DrawElementsInstancedBaseVertex)
 #define X(T,N) extern PFNGL##T##PROC k_gl##N;
 GLFNS(X)
 #undef X
@@ -127,6 +128,7 @@ bool loadGL();
 #define glVertexAttrib4f k_glVertexAttrib4f
 #define glMultiDrawElementsBaseVertex k_glMultiDrawElementsBaseVertex
 #define glCompressedTexSubImage3D k_glCompressedTexSubImage3D
+#define glDrawElementsInstancedBaseVertex k_glDrawElementsInstancedBaseVertex
 // ---- who is using how much. Every GL allocation reports here; procMem is what the operating system says.
 #include <string>
 #include <map>

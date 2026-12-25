@@ -1,9 +1,19 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_JPEG
+#define STBI_ONLY_PNG
 #define STBI_NO_STDIO
+#include <new>
+#include <cstring>
+#include <cstdlib>
+// pictures are unpacked through new, so on Windows the big ones go straight back to the system
+static void*picNew(size_t n){return ::operator new(n,std::nothrow);} static void*picGrow(void*p,size_t o,size_t n){void*q=picNew(n);if(q&&p){memcpy(q,p,o<n?o:n);::operator delete(p);}return q;}
+#define STBI_MALLOC(n) picNew(n)
+#define STBI_FREE(p) ::operator delete(p)
+#define STBI_REALLOC_SIZED(p,o,n) picGrow(p,o,n)
 #define STBI_NO_THREAD_LOCALS
 #include "stb_image.h"
 #include "people.h"
+void releasePages(const void*p,size_t n);
 #include <cstring>
 #include <cstdio>
 #include <thread>
@@ -47,4 +57,9 @@ bool loadPeople(People&P,int S,const TexSink&sink){ const u8*d=nullptr; size_t n
   // first-person arms: this man's own hands and a jungle-fatigue sleeve, expressed in a frame fixed to the palm
   for(int h=0;h<5;h++)for(int s=0;s<2;s++){ Mesh&o=s?P.armR[h]:P.armL[h]; int fa=s?B_FAR:B_FAL; const V3*K=&R[NFAC+h].j[J_COUNT+s*3]; V3 wr=BIND[s?J_WRR:J_WRL],pal=norm(cross(K[1]-wr,K[2]-wr)); if(pal.y>0)pal=-pal; V3 y=norm(K[0]-wr),x=norm(cross(y,pal)); M4 inv=rigidInv(basis(x,y,cross(x,y),wr)); for(int q=0;q<2;q++){ const LodMesh&m=q?P.body[0]:P.head[h]; std::vector<int> map(m.v.size(),-1); for(size_t k=0;k<m.i[0].size();k+=3){ bool in=true; for(int e=0;e<3;e++){int b=m.v[m.i[0][k+e]].x[2];in&=b==fa||(q&&b==(s?B_UAR:B_UAL));} if(!in)continue; for(int e=0;e<3;e++){ u32 id=m.i[0][k+e]; if(map[id]<0){ Vtx v=m.v[id]; V3 n(v.n[0],v.n[1],v.n[2]),t(v.t[0],v.t[1],v.t[2]); int8_t sg=v.t[3]; v.p=xfp(inv,v.p);packn(v.n,norm(xfd(inv,n)));packn(v.t,norm(xfd(inv,t)));v.t[3]=sg;v.x[2]=v.x[3]=0;v.w[0]=255;v.w[1]=0;v.c[3]=255; map[id]=(int)o.v.size();o.v.push_back(v);} o.i.push_back((u32)map[id]); } } } o.bakeCavity(.004f,.05f,.8f); }
   for(int h=0;h<NHEAD;h++)for(auto&v:P.head[h].v)for(int s=0;s<2;s++)if(v.x[2]==B_FAL+s){ V3 W=BIND[J_WRL+s],u=norm(W-BIND[J_ELL+s]); float d=dot(v.p-W,u); if(d>-.02f)v.p=lerp(v.p,W+(v.p-W)*.90f,sstep(-.02f,.02f,d)); } // hands
+#ifdef KESTREL_ASM
+  releasePages(k_people,k_people_size);
+#else
+  std::vector<u8>().swap(file);
+#endif
   return true; }
