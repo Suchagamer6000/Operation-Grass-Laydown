@@ -1,6 +1,6 @@
 # Operation Grass Laydown - Nintendo 3DS
 
-Version 2.0
+Version 2.1
 
 Two CIAs. Install with FBI (or any CIA installer) on a console running custom firmware such as Luma3DS.
 
@@ -27,6 +27,13 @@ They have different title IDs, so both can be installed. In the larger memory mo
 | New 3DS only | C-Stick also looks, ZL / ZR also aim and shoot |
 
 The lower screen has your loadout and ammunition, a map, and the options. Everything on it works by touch or D-pad.
+
+## New in 2.1
+- **A voice above Sparrow.** An O-1 Bird Dog pilot talks to you through the third mission of the campaign, calls out where each attack comes from, and is hit just before the last one.
+- **Bird Dog Hill** follows from it: the next morning, 31 January 1968.
+- **Better men beside you.** Several different people instead of one, on a texture sheet of their own, with more polygons than the enemy. Vietnamese in Saigon.
+
+2.1 installs over 2.0 and keeps your settings and progress.
 
 ## The Road East (campaign)
 The day before Kestrel Hill, and the reason it was attacked. Pleiku, 30 January 1968: the truce ends a day early.

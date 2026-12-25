@@ -58,8 +58,8 @@ Aim down the tube: the sight has marks for 50, 100 and 150 metres. Low hits on t
 |---|---|
 | [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 2.0 revision 2 |
 | [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 2.0 revision 2 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | version 2.0 revision 2, see [3ds/README.md](3ds/README.md) |
-| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | version 2.0 revision 2, see [3ds/README.md](3ds/README.md) |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | version 2.1, see [3ds/README.md](3ds/README.md) |
+| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | version 2.1, see [3ds/README.md](3ds/README.md) |
 
 More pictures are in [docs/screenshots](docs/screenshots).
 
