@@ -8,7 +8,7 @@ constexpr bool N3=true; constexpr int DYN=16000,MAXP_=480,VOICES=22;
 #else
 constexpr bool N3=false; constexpr int DYN=14000,MAXP_=200,VOICES=12;
 #endif
-struct Opt{ u32 magic; float sens; u8 invY,assist,diff,fog,dist,grass,sixty,vol,music,aa,stereo,film,squad,crouchHold; u8 pad[2]; int best[T_COUNT]; }; extern Opt opt;
+struct Opt{ u32 magic; float sens; u8 invY,assist,diff,fog,dist,grass,sixty,vol,music,aa,stereo,film,squad,crouchHold; u8 camp,pad; int best[T_OPEN]; }; extern Opt opt;
 struct View{ V3 eye; float yaw=0,pitch=0,roll=0,fov=52; bool gun=false; bool letter=false; float shake=0; };
 enum{ SN_M16,SN_AK,SN_M60,SN_M14,SN_M1D,SN_CARB,SN_FAR,SN_BOOM,SN_BOOMFAR,SN_MAGOUT,SN_MAGIN,SN_BOLT,SN_DRY,SN_STEP0,SN_STEP1,SN_STEP2,SN_CRACK,SN_WHIZ,SN_DIRT,SN_FLESH,SN_HIT,SN_KILL,SN_PIN,SN_BOUNCE,SN_RADIO,SN_HURT,SN_HEART,SN_UI,SN_UIOK,SN_WAVE,SN_CLEAR,SN_FIRE,SN_CLICK,SN_PING,SN_WIND,SN_MUS };
 // sound (core 1)

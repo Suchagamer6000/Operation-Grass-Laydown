@@ -1,0 +1,20 @@
+#pragma once
+#include "kmath.h"
+#include <vector>
+#include <algorithm>
+#include <cstring>
+// Block compression at load time. The GPU samples these directly: a quarter (BC3, BC5) or an eighth (BC1) of the memory of RGBA8.
+enum Bc{ BC_RAW,BC_1,BC_3,BC_5 };
+inline int bcBlock(Bc m){return m==BC_1?8:16;}
+inline size_t bcSize(Bc m,int s){ if(m==BC_RAW)return (size_t)s*s*4; size_t b=(s+3)/4; return b*b*bcBlock(m); }
+inline size_t bcChainSize(Bc m,int s){ size_t t=0; for(;;s/=2){t+=bcSize(m,s);if(s<=1)return t;} }
+inline void bc4(const u8*p,u8*o){ int a=0,b=255; for(int k=0;k<16;k++){a=std::max(a,(int)p[k*4]);b=std::min(b,(int)p[k*4]);} o[0]=(u8)a;o[1]=(u8)b; uint64_t bits=0; if(a>b)for(int k=0;k<16;k++){ int q=((a-p[k*4])*14+(a-b))/(2*(a-b)); /* 0..7 from a to b */ uint64_t c=q==0?0:q>=7?1:q+1; bits|=c<<(3*k); } for(int k=0;k<6;k++)o[2+k]=(u8)(bits>>(8*k)); }
+inline void bc1(const u8*p,u8*o){ // principal axis, then one least-squares refinement
+  float m[3]={0,0,0}; for(int k=0;k<16;k++)for(int c=0;c<3;c++)m[c]+=p[k*4+c]/16.f; float C[6]={}; for(int k=0;k<16;k++){float r=p[k*4]-m[0],g=p[k*4+1]-m[1],b=p[k*4+2]-m[2];C[0]+=r*r;C[1]+=r*g;C[2]+=r*b;C[3]+=g*g;C[4]+=g*b;C[5]+=b*b;}
+  float v[3]={C[0]+.01f,C[3]+.011f,C[5]+.012f}; if(C[1]<0&&C[3]<C[0])v[1]=-v[1]; if(C[2]<0&&C[5]<C[0])v[2]=-v[2]; for(int i=0;i<5;i++){ float x=v[0]*C[0]+v[1]*C[1]+v[2]*C[2],y=v[0]*C[1]+v[1]*C[3]+v[2]*C[4],z=v[0]*C[2]+v[1]*C[4]+v[2]*C[5],l=std::max(fabsf(x),std::max(fabsf(y),fabsf(z))); if(l<1e-4f)break; v[0]=x/l;v[1]=y/l;v[2]=z/l; } float l2=v[0]*v[0]+v[1]*v[1]+v[2]*v[2]; float lo=1e9f,hi=-1e9f; for(int k=0;k<16;k++){float d=((p[k*4]-m[0])*v[0]+(p[k*4+1]-m[1])*v[1]+(p[k*4+2]-m[2])*v[2])/l2;lo=std::min(lo,d);hi=std::max(hi,d);}
+  float in=(hi-lo)/32; hi-=in;lo+=in; float A[3],B[3]; for(int c=0;c<3;c++){A[c]=m[c]+v[c]*hi;B[c]=m[c]+v[c]*lo;} auto pack=[](const float*f){int r=(int)clampf(f[0]*31/255+.5f,0,31),g=(int)clampf(f[1]*63/255+.5f,0,63),b=(int)clampf(f[2]*31/255+.5f,0,31);return r<<11|g<<5|b;}; int best=1<<30;
+  for(int pass=0;pass<2;pass++){ int a=pack(A),b=pack(B); if(a<b)std::swap(a,b); int P[4][3]; auto un=[&](int q,int*d){int r=q>>11,g=q>>5&63,b_=q&31;d[0]=r<<3|r>>2;d[1]=g<<2|g>>4;d[2]=b_<<3|b_>>2;}; un(a,P[0]);un(b,P[1]); for(int c=0;c<3;c++){P[2][c]=(2*P[0][c]+P[1][c])/3;P[3][c]=(P[0][c]+2*P[1][c])/3;} u32 idx=0;int err=0; if(a==b){for(int k=0;k<16;k++)for(int c=0;c<3;c++){int d=p[k*4+c]-P[0][c];err+=d*d;}} else for(int k=0;k<16;k++){int be=1<<30,bi=0;for(int q=0;q<4;q++){int r=p[k*4]-P[q][0],g=p[k*4+1]-P[q][1],b_=p[k*4+2]-P[q][2],e=r*r+g*g+b_*b_;if(e<be){be=e;bi=q;}}err+=be;idx|=(u32)bi<<(2*k);}
+    if(err<best){best=err;o[0]=(u8)a;o[1]=(u8)(a>>8);o[2]=(u8)b;o[3]=(u8)(b>>8);memcpy(o+4,&idx,4);} if(pass||a==b)break; static const float W[4]={1,0,2/3.f,1/3.f}; float aa=0,ab=0,bb=0,X[3]={},Y[3]={}; for(int k=0;k<16;k++){float w=W[idx>>(2*k)&3],u=1-w;aa+=w*w;ab+=w*u;bb+=u*u;for(int c=0;c<3;c++){X[c]+=w*p[k*4+c];Y[c]+=u*p[k*4+c];}} float det=aa*bb-ab*ab; if(fabsf(det)<1e-3f)break; for(int c=0;c<3;c++){A[c]=clampf((X[c]*bb-Y[c]*ab)/det,0,255);B[c]=clampf((Y[c]*aa-X[c]*ab)/det,0,255);} } }
+inline void bcImage(Bc m,const u8*px,int s,u8*o){ if(m==BC_RAW){memcpy(o,px,(size_t)s*s*4);return;} for(int y=0;y<s;y+=4)for(int x=0;x<s;x+=4){ u8 b[64]; for(int j=0;j<4;j++)for(int i=0;i<4;i++)memcpy(b+(j*4+i)*4,px+((size_t)std::min(y+j,s-1)*s+std::min(x+i,s-1))*4,4); if(m==BC_3){bc4(b+3,o);bc1(b,o+8);} else if(m==BC_5){bc4(b,o);bc4(b+1,o+8);} else bc1(b,o); o+=bcBlock(m); } }
+// whole mip chain, largest first. keepCut: cut-out foliage keeps its coverage at a distance
+inline std::vector<u8> bcChain(Bc m,std::vector<u8> px,int s,bool keepCut){ std::vector<u8> o(bcChainSize(m,s)); size_t at=0; for(;;){ bcImage(m,px.data(),s,o.data()+at); at+=bcSize(m,s); if(s<=1)return o; int h=s/2; for(int y=0;y<h;y++)for(int x=0;x<h;x++)for(int c=0;c<4;c++){ auto g=[&](int X,int Y){return (int)px[((size_t)Y*s+X)*4+c];}; int v=(g(2*x,2*y)+g(2*x+1,2*y)+g(2*x,2*y+1)+g(2*x+1,2*y+1)+2)/4; if(keepCut&&c==3&&v<255)v=std::min(255,(int)(v*1.18f)); px[((size_t)y*h+x)*4+c]=(u8)v; } s=h; } }

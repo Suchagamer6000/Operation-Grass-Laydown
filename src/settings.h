@@ -9,7 +9,7 @@ struct Settings{
   float fogDensity=1.f;    // multiplier
   int texSize=256,shadow=2,shadowRes=1024,grass=2,trees=2,msaa=0,aniso=4,lod=1; float resScale=1.f; bool normalMaps=true,ssao=false,bloom=true,fxaa=true,shafts=false,soft=true,dof=true,occlusion=true;
   bool vsync=true,fullscreen=false; int width=1280,height=720; int fpsCap=0; bool showPerf=false;
-  float sens=1.f,adsSens=.7f,fov=70,volume=.8f; bool invertY=false,grain=true,subtitles=true,toggleAds=false; int difficulty=1; std::string name="Recruit"; std::string lastIp="";
+  float sens=1.f,adsSens=.7f,fov=70,volume=.8f; bool invertY=false,grain=true,subtitles=true,toggleAds=false; int difficulty=1; int campaign=1; std::string name="Recruit"; std::string lastIp="";
   void applyPreset(int p); void load(const std::string&); void save(const std::string&)const;
 };
 extern const char* PRESETS[6]; extern const char* LOOKS[4]; extern const char* FOGS[4]; extern const char* DIFFS[4];

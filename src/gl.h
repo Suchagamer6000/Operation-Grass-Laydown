@@ -59,7 +59,10 @@
  X(GENERATEMIPMAP,GenerateMipmap) \
  X(ACTIVETEXTURE,ActiveTexture) \
  X(DRAWBUFFERS,DrawBuffers) \
- X(BINDATTRIBLOCATION,BindAttribLocation)
+ X(BINDATTRIBLOCATION,BindAttribLocation) \
+ X(VERTEXATTRIB4F,VertexAttrib4f) \
+ X(MULTIDRAWELEMENTSBASEVERTEX,MultiDrawElementsBaseVertex) \
+ X(COMPRESSEDTEXSUBIMAGE3D,CompressedTexSubImage3D)
 #define X(T,N) extern PFNGL##T##PROC k_gl##N;
 GLFNS(X)
 #undef X
@@ -121,3 +124,14 @@ bool loadGL();
 #define glActiveTexture k_glActiveTexture
 #define glDrawBuffers k_glDrawBuffers
 #define glBindAttribLocation k_glBindAttribLocation
+#define glVertexAttrib4f k_glVertexAttrib4f
+#define glMultiDrawElementsBaseVertex k_glMultiDrawElementsBaseVertex
+#define glCompressedTexSubImage3D k_glCompressedTexSubImage3D
+// ---- who is using how much. Every GL allocation reports here; procMem is what the operating system says.
+#include <string>
+#include <map>
+#include <vector>
+#include "bc.h"
+extern std::map<std::string,size_t> gpuMem; inline void gpuNote(const std::string&k,size_t b){ if(b)gpuMem[k]=b;else gpuMem.erase(k); } size_t gpuTotal(); size_t procMem(size_t*peak=nullptr); void trimHeap(); void tuneHeap();
+bool canBC(); // S3TC is an extension in name only, but ask anyway
+struct TexArray{ Bc m=BC_RAW; int S=0,n=0; GLuint t=0; void begin(GLuint&tex,Bc mode,int size,int layers,const char*name); void put(int layer,const std::vector<u8>&chain); };

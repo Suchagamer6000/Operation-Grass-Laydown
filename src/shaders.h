@@ -3,23 +3,23 @@
 static const char* VS_MAIN=R"(
 layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; layout(location=2) in vec4 aT; layout(location=3) in vec2 aUV; layout(location=4) in vec4 aC; layout(location=5) in vec4 aX; layout(location=6) in vec4 aW;
 #ifdef GRASS
-layout(location=7) in vec4 iP; layout(location=8) in vec4 iQ; uniform float uLay;
+layout(location=7) in vec3 iP3; layout(location=8) in vec4 iB; uniform float uLay; uniform float uGreen;
 #endif
 uniform mat4 uVP; uniform float uTime; uniform vec3 uEyeV; uniform vec2 uFade;
 #ifdef SKIN
-uniform mat4 uB[13]; uniform vec4 uTint;
+uniform mat4 uB[13]; uniform vec4 uTint; uniform float uHat;
 out vec3 vBP; out vec3 vBN; out vec3 vBT; out float vTs;
 #endif
 out vec3 vP; out vec3 vN; out vec3 vT; out vec2 vUV; out vec4 vC; flat out float vL; out vec4 vW;
-void main(){ vec3 p=aP; vec3 n=aN.xyz, t=aT.xyz; vC=vec4(aC.rgb*(255./200.),aC.a); vL=aX.x; vUV=aUV; vW=aW;
+void main(){ vec3 p=aP; vec3 n=aN.xyz, t=aT.xyz; vC=vec4(aC.rgb*(255./200.),aC.a); vL=aX.x>200.?floor(aN.w*127.+.25):aX.x; vUV=aUV; vW=aW; // rigid meshes carry layer and sway in the spare bytes
 #ifdef SKIN
-  mat4 m=uB[int(aX.z+.5)]*aW.x+uB[int(aX.w+.5)]*aW.y; vBP=aP; vBN=n; vBT=t; vTs=aT.w; p=(m*vec4(p,1)).xyz; n=mat3(m)*n; t=mat3(m)*t; vC.rgb*=uTint.rgb;
+  mat4 m=uB[int(aX.z+.5)]*aW.x+uB[int(aX.w+.5)]*aW.y; vBP=aP; if(uHat>.5&&int(aX.z+.5)==2){ float k=smoothstep(1.650,1.685,p.y),q=uHat>1.5?.70:.84; p.xz=mix(p.xz,p.xz*q,k); p.y=mix(p.y,1.655+(p.y-1.655)*(q-.06),k); } /* hair flattens under a helmet */ vBN=n; vBT=t; vTs=aT.w; p=(m*vec4(p,1)).xyz; n=mat3(m)*n; t=mat3(m)*t; vC.rgb*=uTint.rgb;
 #endif
 #ifdef GRASS
-  float c=cos(iQ.x),s=sin(iQ.x); float fd=1.-smoothstep(uFade.x,uFade.y,distance(iP.xz,uEyeV.xz)); p*=vec3(iP.w,iQ.w*fd,iP.w); p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z); float w=aP.y*aP.y; float g=sin(uTime*1.3+iP.x*.13+iP.z*.11)*.5+sin(uTime*2.9+iP.x*.7+iP.z*.5)*.22; p.xz+=vec2(.8,.45)*(g+.35)*w*.38; vec3 bo=iP.xyz; p+=bo; vec2 aw=p.xz-uEyeV.xz; float ad=length(aw); p.y-=.0; if(ad<.8)p.xz+=normalize(aw+vec2(.001))*(.8-ad)*w; n=vec3(0,1,0); vC=vec4(iQ.yyy*mix(vec3(1.03,.98,.86),vec3(.90,1.02,.86),iQ.z),.45+.55*aP.y); vL=uLay;
+  vec4 iP=vec4(iP3,uLay==24.?.62:.62+.35*iB.x),iQ=vec4(iB.y*6.2832,.62+.42*iB.x,iB.z,iB.w*1.2); float c=cos(iQ.x),s=sin(iQ.x); float fd=1.-smoothstep(uFade.x,uFade.y,distance(iP.xz,uEyeV.xz)); p*=vec3(iP.w,iQ.w*fd,iP.w); p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z); float w=aP.y*aP.y; float g=sin(uTime*1.3+iP.x*.13+iP.z*.11)*.5+sin(uTime*2.9+iP.x*.7+iP.z*.5)*.22; p.xz+=vec2(.8,.45)*(g+.35)*w*.38; vec3 bo=iP.xyz; p+=bo; vec2 aw=p.xz-uEyeV.xz; float ad=length(aw); p.y-=.0; if(ad<.8)p.xz+=normalize(aw+vec2(.001))*(.8-ad)*w; n=vec3(0,1,0); vC=vec4(iQ.yyy*mix(vec3(1.03,.98,.86),vec3(.90,1.02,.86),iQ.z),.45+.55*aP.y); vC.rgb*=mix(vec3(1),vec3(.50,.86,.42),uGreen); vL=uLay;
 #endif
 #ifdef SWAY
-  float sw=aX.y/255.; p.xz+=vec2(sin(uTime*1.1+aP.x*.4+aP.y*.3),cos(uTime*.9+aP.z*.4+aP.y*.35))*sw*.22+vec2(sin(uTime*4.+aP.x*3.+aP.z*2.))*sw*.03;
+  float sw=max(aT.w-.006,0.); p.xz+=vec2(sin(uTime*1.1+aP.x*.4+aP.y*.3),cos(uTime*.9+aP.z*.4+aP.y*.35))*sw*.22+vec2(sin(uTime*4.+aP.x*3.+aP.z*2.))*sw*.03;
 #endif
 #ifdef FLAGW
   float fx=aUV.x; p.z+=sin(fx*7.-uTime*6.)*.16*fx+sin(fx*13.-uTime*9.+aUV.y*3.)*.05*fx; p.y+=sin(fx*5.-uTime*5.)*.05*fx-fx*fx*.12; n=normalize(vec3(-cos(fx*7.-uTime*6.)*.8*fx,0,1));
@@ -27,9 +27,9 @@ void main(){ vec3 p=aP; vec3 n=aN.xyz, t=aT.xyz; vC=vec4(aC.rgb*(255./200.),aC.a
   vP=p; vN=n; vT=t; gl_Position=uVP*vec4(p,1); }
 )";
 static const char* FS_MAIN=R"(
-in vec3 vP; in vec3 vN; in vec3 vT; in vec2 vUV; in vec4 vC; flat in float vL; in vec4 vW;
+uniform float uGreen; in vec3 vP; in vec3 vN; in vec3 vT; in vec2 vUV; in vec4 vC; flat in float vL; in vec4 vW;
 #ifdef SKIN
-in vec3 vBP; in vec3 vBN; in vec3 vBT; in float vTs; uniform sampler2DArray uCA,uCN; uniform float uTri; uniform float uAmb; uniform vec4 uTint;
+in vec3 vBP; in vec3 vBN; in vec3 vBT; in float vTs; uniform sampler2DArray uCA,uCN; uniform float uTri; uniform float uAmb; uniform vec4 uTint; uniform float uHat; uniform vec3 uFace;
 #endif
 uniform sampler2DArray uA,uNm; uniform vec3 uEye,uSun,uSunC,uSky,uGrd,uFogC,uFogS,uFwd; uniform vec2 uFog; uniform vec4 uLP[6]; uniform vec3 uLC[6]; uniform int uNL;
 #if SHADOW>0
@@ -70,7 +70,13 @@ void main(){ vec3 gn=normalize(vN); vec3 n=gn;
 #ifdef NMAP
   vec2 e=texture(uCN,vec3(vUV,L)).xy*2.-1.; vec3 T=normalize(vT-gn*dot(vT,gn)),B=-cross(gn,T)*sign(vTs); n=normalize(gn+T*e.x+B*e.y);
 #endif
-  float ao=uAmb*mix(1.,vC.a,skin?.75:1.); vec3 al=lin(A)*uTint.rgb*(skin?vec3(.60,.62,.64):vec3(1)); vec3 c=shade(al,n,gn,gl,ao,1.,skin?.22:.08); vec3 V=normalize(uEye-vP); float nv=max(dot(n,V),0.); if(skin){ float d=dot(gn,uSun); c+=al*vec3(.55,.16,.09)*uSunC*clamp(d+.45,0.,1.)*clamp(.45-d,0.,1.)*.55*ao; } else c+=al*mix(uGrd,uSky,.7)*pow(1.-nv,3.)*.7*ao; oC=vec4(fogged(c,vP),1); return; }
+  float ao=uAmb*mix(1.,vC.a,skin?.85:1.); vec3 al=lin(A)*uTint.rgb*(skin?vec3(.60,.62,.64):vec3(1)); float cav=1.; vec3 q=vBP; float g1=texture(uA,vec3(q.xy*2.7+q.z*1.9+uFace.y,1.)).g,g2=texture(uA,vec3(q.zy*7.+q.x*3.+uFace.y,1.)).g; float grime=smoothstep(.18,.42,g1);
+  if(skin){ float ax=abs(q.x); al=mix(vec3(dot(al,vec3(.33))),al,.78); // sun-tired, not rosy
+   float jaw=(1.-smoothstep(1.560,1.582,q.y))*(1.-smoothstep(-.045,.015,q.z))*smoothstep(1.475,1.51,q.y),lip=(1.-smoothstep(.022,.030,ax))*(1.-smoothstep(1.586,1.592,q.y))*(1.-smoothstep(-.108,-.095,q.z)),mouth=(1.-smoothstep(.020,.027,ax))*(1.-smoothstep(.007,.0105,abs(q.y-1.5665)))*(1.-smoothstep(-.112,-.10,q.z)); float st=max(jaw,lip)*(1.-mouth*.9)*uFace.x*(.62+.75*texture(uA,vec3(q.xy*31.+q.z*17.,2.)).r); al*=mix(vec3(1),vec3(.20,.21,.24),clamp(st,0.,.80)*step(1.44,q.y));
+   vec2 e=vec2((ax-.031)/.021,(q.y-1.634)/.0135); float eye=exp(-dot(e,e))*(1.-smoothstep(-.09,-.06,q.z)); al*=1.-.30*eye*smoothstep(.2,.7,length(e)); al*=mix(vec3(1),vec3(.62,.52,.42),grime*uFace.z*(q.y>1.44?.55:.8)); al*=.88+.24*g2; gl=.24+.16*smoothstep(1.60,1.67,q.y)-.10*grime; cav=.86+.28*g2;
+   if(uHat>.5)ao*=mix(1.,.50,smoothstep(1.592,1.668,q.y)*(1.-smoothstep(-.05,.05,q.z))); // the brim keeps the sky off the brow
+  } else { if(uTint.a>1.5){ float tx=smoothstep(.0,.035,dot(lin(A),vec3(.33))); float leg=1.-smoothstep(.955,.975,q.y); vec3 cl=mix(uTint.rgb,uTint.a>2.5?vec3(.17,.14,.10):vec3(.030,.030,.034),leg); al=cl*(.80+.30*tx); } /* civilian clothes: plain dyed cloth */ float lum=dot(al,vec3(.3,.59,.11)); if(L<2.5){ float wv=texture(uA,vec3((abs(vBN.x)>.6?q.zy:q.xy)*9.,15.)).g; al=mix(vec3(lum)*vec3(1.05,1.,.90),al,uTint.a>1.5?.95:.66)*(.62+1.05*wv); float low=(1.-smoothstep(.08,.62,q.y)); al=mix(al,vec3(.105,.072,.046)*(.7+g2),clamp(low*(.35+.65*grime)*.75+grime*.30,0.,.85)*min(1.,uFace.z+.35)); float sweat=smoothstep(.20,.36,g1)*smoothstep(1.02,1.30,q.y)*(1.-smoothstep(.05,.24,abs(q.x))); al*=1.-.24*sweat; gl=.04; } else al*=.80+.4*g2; }
+  vec3 c=shade(al,n,gn,gl,ao,cav,skin?.16:.05); vec3 V=normalize(uEye-vP); float nv=max(dot(n,V),0.); if(skin){ float d=dot(gn,uSun); c+=al*vec3(.55,.16,.09)*uSunC*clamp(d+.45,0.,1.)*clamp(.45-d,0.,1.)*.55*ao; } else c+=al*mix(uGrd,uSky,.7)*pow(1.-nv,3.)*.30*ao; oC=vec4(fogged(c,vP),1); return; }
  if(uTri>.5){ vec3 bn=normalize(vBN); vec3 w=abs(bn); w=pow(w,vec3(6.)); w/=w.x+w.y+w.z; vec3 q=vBP*uTri; vec4 A=texture(uA,vec3(q.zy,vL))*w.x+texture(uA,vec3(q.xz,vL))*w.y+texture(uA,vec3(q.xy,vL))*w.z; float gl=.12,cav=1.;
 #ifdef NMAP
   vec4 Nx=texture(uNm,vec3(q.zy,vL)),Ny=texture(uNm,vec3(q.xz,vL)),Nz=texture(uNm,vec3(q.xy,vL)); vec3 T=normalize(vT-gn*dot(vT,gn)),B=cross(gn,T); // bumps are blended in the sculpt's own space, then carried by the bone
@@ -101,7 +107,7 @@ void main(){ vec3 gn=normalize(vN); vec3 n=gn;
 #endif
  oC=vec4(fogged(col,vP),1);
 #else
- vec2 u=vP.xz*.38; vec4 w=vW/max(vW.x+vW.y+vW.z+vW.w,1.); vec4 a0=texture(uA,vec3(u,0.)),a1=texture(uA,vec3(u*.9,1.)),a2=texture(uA,vec3(u*.8,2.)),a3=texture(uA,vec3(u*.6,3.)); float gloss=.1,cav=1.; vec4 k=w;
+ vec2 u=vP.xz*.38; vec4 w=vW/max(vW.x+vW.y+vW.z+vW.w,1.); vec4 a0=mix(texture(uA,vec3(u,0.)),texture(uA,vec3(u*1.3,57.)),uGreen),a1=texture(uA,vec3(u*.9,1.)),a2=texture(uA,vec3(u*.8,2.)),a3=texture(uA,vec3(u*.6,3.)); float gloss=.1,cav=1.; vec4 k=w;
 #ifdef NMAP
  vec4 n0=texture(uNm,vec3(u,0.)),n1=texture(uNm,vec3(u*.9,1.)),n2=texture(uNm,vec3(u*.8,2.)),n3=texture(uNm,vec3(u*.6,3.)); k=w*(vec4(n0.w,n1.w,n2.w,n3.w)*1.6-.55); k=max(k-max(max(k.x,k.y),max(k.z,k.w))+.22,0.); 
 #endif
@@ -114,7 +120,7 @@ void main(){ vec3 gn=normalize(vN); vec3 n=gn;
 }
 )";
 static const char* VS_DEPTH=R"(
-layout(location=0) in vec3 aP; layout(location=3) in vec2 aUV; layout(location=5) in vec4 aX; layout(location=6) in vec4 aW; uniform mat4 uVP;
+layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; layout(location=3) in vec2 aUV; layout(location=5) in vec4 aX; layout(location=6) in vec4 aW; uniform mat4 uVP;
 #ifdef SKIN
 uniform mat4 uB[13];
 #endif
@@ -123,7 +129,7 @@ void main(){ vec3 p=aP;
 #ifdef SKIN
  p=((uB[int(aX.z+.5)]*aW.x+uB[int(aX.w+.5)]*aW.y)*vec4(p,1)).xyz;
 #endif
- vUV=aUV; vL=aX.x; gl_Position=uVP*vec4(p,1); }
+ vUV=aUV; vL=aX.x>200.?floor(aN.w*127.+.25):aX.x; gl_Position=uVP*vec4(p,1); }
 )";
 static const char* FS_DEPTH=R"(
 in vec2 vUV; flat in float vL; uniform sampler2DArray uA; void main(){

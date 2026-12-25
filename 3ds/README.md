@@ -1,6 +1,6 @@
 # Operation Grass Laydown - Nintendo 3DS
 
-Version 1.3
+Version 2.0
 
 Two CIAs. Install with FBI (or any CIA installer) on a console running custom firmware such as Luma3DS.
 
@@ -28,12 +28,30 @@ They have different title IDs, so both can be installed. In the larger memory mo
 
 The lower screen has your loadout and ammunition, a map, and the options. Everything on it works by touch or D-pad.
 
+## The Road East (campaign)
+The day before Kestrel Hill, and the reason it was attacked. Pleiku, 30 January 1968: the truce ends a day early.
+
+1. **The Dirt Road.** First light, a roadblock on the red road east of the city. Hold it until nobody could, then run.
+2. **The Outskirts.** The same afternoon, house to house, with the town burning behind you.
+3. **Sparrow.** Night. A bunker, a mortar with no rounds and a hill at your back. The trucks have stopped, flares are the only light, and later they come over the hill as well. Nobody is meant to hold this one. When Sparrow stops answering, the next hill west is Kestrel, and you can walk straight into that battle.
+
+Short films between the stages use the game's own soldiers. Men who live come with you to the next stage; so do your guns.
+
+| | Original 3DS | New 3DS |
+|---|---|---|
+| Men beside you | 5 | 8 |
+| Attackers at once | up to 46 | up to 80 |
+| Waves | smaller | about half as big again |
+| Also | | mortar fire, longer films, denser ground and grass |
+
+(Pleiku really was attacked in the early hours of 30 January, a day before most of the country. Sparrow, Kestrel and everyone with a name are invented.)
+
 ## The ground
 - **Kestrel Hill, 31 January 1968.** The first small base, moved to the top of its hill. Alone or with a squad of three; one of them always walks the wire.
 - **Bird Dog Hill, 27 January 1973.** You, an M2 Carbine and your burning O-1. Hold ten waves and a helicopter comes. Then you may stay.
 - **Saigon, 29 April 1975.** The last road in. Highway 1 from the north, a basic barricade across it, a ditch down each side, and the city burning on the horizon behind you. You and eight ARVN soldiers, or up to four players and four soldiers. Each attack is bigger than the last until it reaches **60 men on an Original 3DS or 90 on a New 3DS**. From then on the attacks stay that size and **nobody sends any more ammunition**: the crates are empty and nothing comes between attacks. The other guns by the barricade are your last reserve. There is no helicopter. (The city, the date and the shortage are real; this particular roadblock is invented.)
 
-**Local wireless:** up to 4 players, no router needed. Original and New 3DS consoles can play together. Empty places on Kestrel and in Saigon are filled by soldiers. If anyone in a Saigon game is on an Original 3DS, the limit is 60 for everybody. Every console needs the same version: 1.3 and older versions do not see each other.
+**Local wireless:** up to 4 players, no router needed. Original and New 3DS consoles can play together. Empty places on Kestrel and in Saigon are filled by soldiers. If anyone in a Saigon game is on an Original 3DS, the limit is 60 for everybody. Every console should run the same version. The campaign is played alone.
 
 ## How it fits
 Core 0 runs the fight and the picture. Core 1 runs all sound mixing inside the 30% the system allows. At most 48 enemies are alive at once on the hills, 60 (Original) or 90 (New) in Saigon. Soldiers are the PC version's, shrink-wrapped to 730 triangles (1750 on New 3DS) with two simpler versions for distance, and their movement is pre-recorded and blended by the GPU. Every wall, sandbag and crate shares one compressed texture atlas; light and shadow are ray-traced once, on a PC, and baked in. All enemies follow one shared path map. Everything off screen is skipped, and detail drops by itself if a frame runs late.

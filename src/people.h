@@ -6,4 +6,5 @@ struct PeopleTex{ int w=0,h=0; std::vector<u8> rgb,nrm; };
 struct LodMesh{ std::vector<Vtx> v; std::vector<u32> i[3]; };
 struct People{ std::vector<PeopleTex> tex; LodMesh body[NFAC],head[NHEAD],gear[MODELS]; Mesh armR[5],armL[5]; };
 M4 gripRight(); M4 gripLeft();
-bool loadPeople(People&p,int texSize);
+typedef std::function<void(int layer,int kind,int size,std::vector<u8>&rgb)> TexSink; // kind 0 colour, 1 bumps; called from worker threads, nothing is kept
+bool loadPeople(People&p,int texSize,const TexSink&sink=nullptr);

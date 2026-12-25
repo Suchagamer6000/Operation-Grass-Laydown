@@ -2,7 +2,7 @@
 SRC=../../src
 LIBS?=libs
 CXXF=-std=c++17 -O2 -DKESTREL_ASM -I$(LIBS)/meshoptimizer/src -I$(LIBS)/xatlas/source/xatlas $(shell sdl2-config --cflags) -w
-PC=mesh models people pose world kestrel gl audio asm_ref sim tanks
+PC=mesh models people pose world kestrel gl audio asm_ref sim tanks campaign
 O=obj
 all: $(O)/bake
 $(O)/%.o: %.cpp core.h ../source/format.h

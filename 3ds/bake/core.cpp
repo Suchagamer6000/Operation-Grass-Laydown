@@ -2,6 +2,7 @@
 #include "meshoptimizer.h"
 #include "xatlas.h"
 #define static_paint
+#define OUTPOST_SIGN "KESTREL"
 #include "../../src/textures.cpp"
 #include <zlib.h>
 People PPL; static struct InitS{InitS(){initStrands();}} initS;
