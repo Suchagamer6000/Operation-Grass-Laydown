@@ -1,3 +1,5 @@
+# Everything needed to download is in the downloads folder
+
 # OPERATION GRASS LAYDOWN
 
 **North of Pleiku, Vietnam. Saturday 27 January 1973.** In Paris they have just signed the end of the war. The ceasefire starts at 0800 tomorrow, and whoever is standing on a hill at eight o'clock keeps it. Yours is an invented outpost called Kestrel: a blockhouse the French poured in 1953, a wall that is mostly sandbags because nobody ever stopped shooting at it, half an aid station, and a handful of men. (The deadline and the scramble for ground before it, the "War of the Flags", are real.)
