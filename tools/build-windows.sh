@@ -1,0 +1,9 @@
+#!/bin/bash
+# Cross-compiles a single self-contained grass-laydown.exe from Linux.
+# needs: nasm, g++-mingw-w64-x86-64-posix, and SDL2-devel-*-mingw unpacked at $1
+set -e
+SDL=${1:?path to SDL2-x.y.z/x86_64-w64-mingw32}; cd "$(dirname "$0")/.."; O=build-win; mkdir -p $O
+nasm -f win64 -Iassets/ src/kestrel.asm -o $O/kestrel.obj
+for f in src/*.cpp; do echo "$f"; done | xargs -P"$(nproc)" -I{} sh -c 'x86_64-w64-mingw32-g++-posix -std=c++17 -O2 -DKESTREL_ASM -I'"$SDL"'/include/SDL2 -c {} -o '$O'/$(basename {} .cpp).o'
+x86_64-w64-mingw32-g++-posix -s -static -mwindows $O/*.o $O/kestrel.obj -L"$SDL/lib" -lSDL2 -lopengl32 -lws2_32 -liphlpapi -lm -ldinput8 -ldxguid -ldxerr8 -luser32 -lgdi32 -lwinmm -limm32 -lole32 -loleaut32 -lshell32 -lsetupapi -lversion -luuid -o $O/grass-laydown.exe
+ls -la $O/grass-laydown.exe

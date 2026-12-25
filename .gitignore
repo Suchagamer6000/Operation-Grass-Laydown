@@ -1,0 +1,10 @@
+build/
+build-win/
+dist/
+*.bmp
+
+build/
+build-win/
+3ds/build/
+3ds/bake/obj/
+3ds/*.cia
