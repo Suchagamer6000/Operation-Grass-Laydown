@@ -1,6 +1,6 @@
 // The two hilltops, built small for the 3DS and lit here once, with real ray-traced sun and sky, so the console never has to.
 #include "core.h"
-#include "../../src/font.inc"
+#include "pc/font.inc"
 struct WV{ V3 p,n,t; float u,v; int cell; };
 struct Light{ V3 dir,sun,amb,fog; float den; };
 struct MapB{ bool nw; int id; Rng r{77}; std::vector<WV> v,cv; Idx s,d,c; std::vector<MBox> box; std::vector<MCard> card; std::vector<MPt> post,rack,fire,spawn,crate; Light L; float start[4]={},prop[4]={}; std::vector<float> H; int G; float cell; M4 xf=ident(); bool det=false; std::vector<std::array<float,4>> crat; std::vector<Vtx> pv; Idx pi;

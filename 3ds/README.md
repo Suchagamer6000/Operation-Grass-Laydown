@@ -35,6 +35,8 @@ The day before Kestrel Hill, and the reason it was attacked. Pleiku, 30 January 
 2. **The Outskirts.** The same afternoon, house to house, with the town burning behind you.
 3. **Sparrow.** Night. A bunker, a mortar with no rounds and a hill at your back. The trucks have stopped, flares are the only light, and later they come over the hill as well. Nobody is meant to hold this one. When Sparrow stops answering, the next hill west is Kestrel, and you can walk straight into that battle.
 
+**The voice above Sparrow.** An O-1 Bird Dog circles over the third stage. You hear him and never see him. He tells you which side the next attack is really coming from, and flies lower each time to see through the smoke. Just before the last attack the ground answers. Where he comes down is **Bird Dog Hill**: that battle is now set on the next morning, 31 January 1968, and you are the pilot. (O-1s of the real 219th Aviation Company, the "Headhunters", flew reconnaissance over Pleiku and Kontum provinces. This pilot is invented.)
+
 Short films between the stages use the game's own soldiers. Men who live come with you to the next stage; so do your guns.
 
 | | Original 3DS | New 3DS |
@@ -46,9 +48,12 @@ Short films between the stages use the game's own soldiers. Men who live come wi
 
 (Pleiku really was attacked in the early hours of 30 January, a day before most of the country. Sparrow, Kestrel and everyone with a name are invented.)
 
+## Your side
+The men beside you have their own texture sheet, about twice the detail of the enemy's, and more polygons. They are different men: a sergeant with a moustache and a cigarette, one bareheaded with a goatee, one with a light beard, army glasses and a boonie hat, and on the New 3DS a fourth. In Saigon your men are Vietnamese.
+
 ## The ground
 - **Kestrel Hill, 31 January 1968.** The first small base, moved to the top of its hill. Alone or with a squad of three; one of them always walks the wire.
-- **Bird Dog Hill, 27 January 1973.** You, an M2 Carbine and your burning O-1. Hold ten waves and a helicopter comes. Then you may stay.
+- **Bird Dog Hill, 31 January 1968.** You, an M2 Carbine and your burning O-1. Hold ten waves and a helicopter comes. Then you may stay.
 - **Saigon, 29 April 1975.** The last road in. Highway 1 from the north, a basic barricade across it, a ditch down each side, and the city burning on the horizon behind you. You and eight ARVN soldiers, or up to four players and four soldiers. Each attack is bigger than the last until it reaches **60 men on an Original 3DS or 90 on a New 3DS**. From then on the attacks stay that size and **nobody sends any more ammunition**: the crates are empty and nothing comes between attacks. The other guns by the barricade are your last reserve. There is no helicopter. (The city, the date and the shortage are real; this particular roadblock is invented.)
 
 **Local wireless:** up to 4 players, no router needed. Original and New 3DS consoles can play together. Empty places on Kestrel and in Saigon are filled by soldiers. If anyone in a Saigon game is on an Original 3DS, the limit is 60 for everybody. Every console should run the same version. The campaign is played alone.

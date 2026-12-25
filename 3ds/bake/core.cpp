@@ -3,7 +3,7 @@
 #include "xatlas.h"
 #define static_paint
 #define OUTPOST_SIGN "KESTREL"
-#include "../../src/textures.cpp"
+#include "pc/textures.cpp"
 #include <zlib.h>
 People PPL; static struct InitS{InitS(){initStrands();}} initS;
 void savePNG(const std::string&f,const Img&i,bool alpha){ int ch=alpha?4:3; std::vector<u8> raw; for(int y=0;y<i.h;y++){raw.push_back(0);for(int x=0;x<i.w;x++)for(int e=0;e<ch;e++)raw.push_back((u8)clampf(i.p[((size_t)y*i.w+x)*4+e]*255+.5f,0,255));} uLongf n=compressBound(raw.size()); std::vector<u8> z(n); compress2(z.data(),&n,raw.data(),raw.size(),6); FILE*o=fopen(f.c_str(),"wb"); if(!o){fprintf(stderr,"cannot write %s\n",f.c_str());exit(1);} auto be=[](u8*p,u32 v){p[0]=v>>24;p[1]=v>>16;p[2]=v>>8;p[3]=v;}; auto chunk=[&](const char*t,const u8*d,u32 l){u8 b[8];be(b,l);memcpy(b+4,t,4);fwrite(b,1,8,o);fwrite(d,1,l,o);u32 c=crc32(0,b+4,4);if(l)c=crc32(c,d,l);be(b,c);fwrite(b,1,4,o);}; fwrite("\x89PNG\r\n\x1a\n",1,8,o); u8 h[13];be(h,i.w);be(h+4,i.h);h[8]=8;h[9]=alpha?6:2;h[10]=h[11]=h[12]=0; chunk("IHDR",h,13);chunk("IDAT",z.data(),(u32)n);chunk("IEND",nullptr,0);fclose(o); }

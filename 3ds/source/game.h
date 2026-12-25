@@ -11,7 +11,7 @@ struct Unit{ u8 used,alive,down,human,type,state,gen,wpn; V3 p; float yaw,pitch,
   float think,stT,burstT,supp,sight,moveYaw,nadeT; int burst,target,post; bool patrol,aim; int wp; V3 goal,np; float nyaw; s16 stA[GN_COUNT],stR[GN_COUNT]; bool see,ground; };
 enum{ EV_SHOT,EV_HIT,EV_BLOOD,EV_BOOM,EV_HURT,EV_KILL,EV_WAVE,EV_CLEAR,EV_NADE,EV_RELOAD,EV_DOWN,EV_UP,EV_OVER,EV_WIN,EV_PICK,EV_REFILL,EV_DRY,EV_STEP,EV_FLARE };
 struct Ev{ u8 t,a,b,c; V3 p,q; u32 seq; }; // a who, b detail
-struct Body{ V3 p; float yaw,t; u8 type,kind,on; }; struct Nade{ V3 p,v; float t; u8 on,from; };
+struct Body{ V3 p; float yaw,t; u8 type,kind,on,who; }; struct Nade{ V3 p,v; float t; u8 on,from; };
 struct Map{ MapHdr h; u8*blob=nullptr; const VWorld*v,*tv,*fv,*gv; const u16*i,*ti,*fi,*gi; const MChunk*ch,*tc; const u32*gch; const MBox*box; const MCard*card; const MPt*post,*rack,*fire,*crate; const u16*hm; const u8*nav; bool parse(u8*data,size_t n);
   float height(float x,float z)const; V3 normal(float x,float z)const; };
 struct Hit{ float t; V3 n; u8 mat; bool any; };

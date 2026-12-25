@@ -1,9 +1,9 @@
 // Shared pieces of the 3DS asset baker: detail sampling, shrink-wrapping, simplifying, unwrapping, ray casting. Runs on a PC, never on the console.
 #pragma once
 #include <GL/gl.h>
-#include "../../src/people.h"
-#include "../../src/pose.h"
-#include "../../src/world.h"
+#include "pc/people.h"
+#include "pc/pose.h"
+#include "pc/world.h"
 #include "../source/format.h"
 #include <vector>
 #include <map>

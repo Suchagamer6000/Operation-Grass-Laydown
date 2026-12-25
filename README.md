@@ -58,8 +58,8 @@ Aim down the tube: the sight has marks for 50, 100 and 150 metres. Low hits on t
 |---|---|
 | [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 2.0 revision 2 |
 | [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 2.0 revision 2 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | see [3ds/README.md](3ds/README.md) |
-| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | see [3ds/README.md](3ds/README.md) |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | version 2.0 revision 2, see [3ds/README.md](3ds/README.md) |
+| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | version 2.0 revision 2, see [3ds/README.md](3ds/README.md) |
 
 More pictures are in [docs/screenshots](docs/screenshots).
 
@@ -68,7 +68,7 @@ More pictures are in [docs/screenshots](docs/screenshots).
 - **Real materials.** Walls, ground, planks, sacking, brick, asphalt, leaves and grass are photographs of the real thing now. Up close the same photograph comes back finer, so a wall in your face still has grain.
 - **Real objects.** Scanned ammunition crates and cans, oil drums, jerrycans, tyres, suitcases, beds, furniture and rocks. Sandbags are sewn, tied and slumped. New Honda Cubs, Renault 4CV taxis, cyclos, louvred shutters and iron balconies for Saigon.
 - **New light.** Clear air, blue sky, strong sun, light bouncing off the ground, contact shadows from Medium up. The Palace stands in the morning sun it had.
-- **Soldiers you can tell apart.** Haircuts, afros, moustaches, beards, sideburns, boonie hats, headbands, army glasses, cigarettes, field dressings, towels, dog tags, different builds and skin. Boone, Reyes, Tran and Kowalski always look like themselves.
+- **Soldiers you can tell apart.** Regulation haircuts, moustaches, goatees, light beards, boonie hats, headbands, army glasses, cigarettes, field dressings, towels, dog tags, different builds and skin. Boone, Reyes, Tran and Kowalski always look like themselves.
 - **Less memory again:** see "Memory and speed".
 - **A quieter screen:** smaller titles, and names only where you are looking.
 

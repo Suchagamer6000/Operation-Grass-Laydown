@@ -2,6 +2,7 @@
 #pragma once
 #include <stdint.h>
 enum{ CH_PAVN,CH_VC1,CH_VC2,CH_GI,CH_COUNT };
+enum{ FR_US=4,FR_VN=3 }; // men on your side: how many different ones each set holds (the original console carries one fewer)
 enum{ GN_M16,GN_M14,GN_M1D,GN_M60,GN_M2C,GN_COUNT };
 // baked animation frames: the console only blends two of these, it never touches a skeleton
 enum{ AF_RUN=0,AF_WALKAIM=8,AF_STAND=16,AF_STANDK=17,AF_CROUCH=18,AF_CROUCHK=19,AF_RELOAD=20,AF_FLINCH=24,AF_DEATHA=25,AF_DEATHB=32,AF_WALK=39,AF_COUNT=47 };
