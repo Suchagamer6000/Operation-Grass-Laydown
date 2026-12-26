@@ -1,0 +1,8 @@
+// Fires keep burning while men shoot: the light of a fire near you never jumps, however many rifles flash at once.
+#include "../src/fx.h"
+#include <cstdio>
+#include <algorithm>
+int main(){ static World w; w.build(3,false); static Sim s; s.start(&w,0,1,true); s.addPlayer(0,"T"); w.blazes.clear(); for(int k=0;k<7;k++)w.blazes.push_back({V3(-18.f+k*9,1,-20.f-(k%3)*9),1.f+.1f*k}); static Fx fx; fx.clear(); Rng r(9); int bad=0; auto ok=[&](const char*n,bool g){printf("%-66s %s\n",n,g?"ok":"FAILED");bad+=!g;};
+ float jump=0,last=-1; size_t most=0; int dark=0; bool flash=false; for(int f=0;f<900;f++){ s.time=f/60.f; for(size_t k=0;k<fx.fl.size();){fx.fl[k].t-=1/60.f;if(fx.fl[k].t<=0){fx.fl[k]=fx.fl.back();fx.fl.pop_back();}else k++;} for(int k=0;k<r.i(5);k++)fx.fl.push_back({V3(r.r(-60,60),1.4f,r.r(-140,0)),V3(5.2f,3.4f,1.7f),9,.05f,.05f});
+  Scene sc; sc.eye=V3(-30+f*.06f,1.6f,8); fx.lamps(sc,s,1/60.f); most=std::max(most,sc.lights.size()); /* the light all fires together throw on the spot you stand on */ float sum=0; for(auto&l:sc.lights){ bool fire=false; for(auto&b:w.blazes)fire|=len(l.p-b.p-V3(0,.8f,0))<.1f; if(!fire){flash=true;continue;} const float d=len(l.p-sc.eye); sum+=(l.c.x+l.c.y+l.c.z)*l.r*l.r/(d*d+60); } if(f>60){ dark+=sum<=0; if(last>0)jump=std::max(jump,fabsf(sum-last)/last); } last=sum; }
+ printf("  largest step from one picture to the next: %.1f%%\n",jump*100); ok("never more than six lights",most<=6); ok("the fires never go dark in a fight",dark==0); ok("and never jump",jump<.06f); ok("rifles still flash",flash); puts(bad?"LIGHT TEST FAILED":"LIGHT TEST PASSED"); return bad; }

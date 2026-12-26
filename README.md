@@ -1,6 +1,6 @@
 # Operation Grass Laydown
 
-**Version 3.0 for PC, 3.4 for Original Nintendo 3DS / 2DS, 3.3 for New Nintendo 3DS**
+**Version 3.1 for PC, 3.4 for Original Nintendo 3DS / 2DS, 3.3 for New Nintendo 3DS**
 
 ![A street in Saigon, 30 April 1975](docs/screenshots/3.0-pc-saigon-street.jpg)
 
@@ -14,12 +14,12 @@ The Nintendo 3DS versions tell their own story, five years earlier, on a hill ca
 
 | File | For |
 |---|---|
-| [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.0 |
-| [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.0 |
+| [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.1 |
+| [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.1 |
 | [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.4, with Circle Pad Pro support |
 | [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.3 |
 
-Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0 and everything after it play together; the host's version decides how the enemy fights.
+On PC everybody in a multiplayer game needs version 3.1. On the consoles 3.0 and everything after it play together; the host's version decides how the enemy fights.
 
 **Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it) - [Update history](#update-history)
 
@@ -91,6 +91,13 @@ Three missions with cutscenes between them, played alone with your men beside yo
 
 **What is invented:** the roadblock, the street battle and the stand on the lawn, and everyone with a name. By most accounts the Palace itself was not fought over. **What is real:** Xuan Loc, the airlift from the roofs, and the tanks at the Palace gates on 30 April.
 
+### New in PC 3.1
+
+- **No more flickering lights.** Two causes, both on every graphics card. A shiny surface seen exactly head on made the sum for its gleam impossible, and the glow around bright things turned that one bad pixel into a white blob that jumped about as you moved. And fires queued behind the muzzle flash of every rifle on the map for the six lights the game can show, so they went dark whenever men fired. Fires have places of their own now and fade in and out.
+- **Chrome no longer sparkles** in the distance.
+- **Nothing floats.** Over a thousand creepers in the jungle maps hung in the air beside their trees; they hang from the branches now. The Bird Dog's bent propeller is back on its nose, not 56 m above the hill. Beds and tables have legs, water tanks stand on something.
+- Two new tests look after it: `tests/floating_test.cpp` and `tests/light_test.cpp`.
+
 ### New in PC 3.0
 
 - **Three new maps: the War of the Flags.** Monday 29 January 1973, the first morning after the ceasefire, when ARVN and Viet Cong units were already fighting again over who held which hill and road. *Kestrel 1973*, *Bird Dog 1973* and *The Palm Road 1973* are jungle ground with real plants: palms, canopy trees, bamboo, banana and fern. You fight beside ARVN soldiers. The dates and the fighting over flags are real; the three places are invented. The older maps are all still there.
@@ -138,6 +145,8 @@ Every setting can also be changed by itself. There are nine maps: **Osprey** (38
 ### Memory and speed
 
 Measured at 1080p on a computer without a graphics card, where everything counts as main memory: **Medium about 295 to 400 MB, High about 385 to 415 MB**, depending on the map, and up to 440 MB for a moment while one loads. An empty window alone takes 103 MB there. A real graphics driver will differ. Turn on the performance readout in the options to see memory, graphics data and what the culling is doing, or run with `--frames 60 --mem` for a full breakdown.
+
+On real machines: **50 to 60 frames a second on Ultra** with a GeForce GT 1030, a Core i7-2600S from 2011 and 8 GB of DDR3. A GeForce RTX 4090 was tried as well.
 
 - **Culling:** view-frustum, then software occlusion (walls are drawn into a tiny 256x128 depth buffer on the CPU) for buildings, ground, grass, people, vehicles, props and smoke. Shadow maps skip everything whose shadow cannot land on something you can see.
 - **Distance detail:** every piece of a map has two lighter versions for distance and two for shadow maps, sharing the same vertices. No surface moves by more than about a pixel. Zooming a scope brings the detail back.
@@ -255,6 +264,7 @@ Every published version, newest first. Dates are when it came to this page.
 
 | Version | What changed |
 |---|---|
+| **3.1**, 26 December 2026 | **Flickering lights fixed,** and distant chrome no longer sparkles. Floating creepers, a propeller, beds, tables and tanks put where they belong. |
 | **3.0**, 26 December 2026 | **The War of the Flags:** three new jungle maps set on 29 January 1973, the older ones stay. The Saigon Campaign rebuilt, with the wave 6 goal on the screen. The muted light of the war games of 2008. Worn rifles, muddy men who stand and walk like men, war damage and found things on every map. No bell, points or jokes when a man dies. |
 | **2.0, revision 2**, 25 December 2026 | Photographed surfaces and scanned objects. Sandbags, motorbikes, taxis and shop fronts remodelled. New light and sky. Hair, hats, glasses and builds, so that no two soldiers look alike. Less memory on every setting. |
 | **2.0**, 25 December 2026 | **The Saigon Campaign:** Saigon Outskirt, Urban Chaos and Palace, with films between them. Online play with a join code. Soldiers and civilians rebuilt. About half the memory. The first hill is called Osprey from here on. |

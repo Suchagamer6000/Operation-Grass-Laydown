@@ -16,7 +16,7 @@ typedef int socklen_t;
 #include "net.h"
 #include <cstring>
 #include <random>
-enum{ P_FIND=1,P_INFO,P_JOIN,P_ACCEPT,P_FULL,P_SNAP,P_CLIENT,P_ROSTER,P_LEAVE,P_ARMOUR,P_PUNCH }; static const u32 MAGIC=0x3153504B; static const int VER=7; constexpr u8 EV_CLAIM=100;
+enum{ P_FIND=1,P_INFO,P_JOIN,P_ACCEPT,P_FULL,P_SNAP,P_CLIENT,P_ROSTER,P_LEAVE,P_ARMOUR,P_PUNCH }; static const u32 MAGIC=0x3153504B; static const int VER=8; constexpr u8 EV_CLAIM=100;
 static bool wsa(){
 #ifdef _WIN32
  static bool ok=false; if(!ok){WSADATA d;ok=WSAStartup(MAKEWORD(2,2),&d)==0;} return ok;
