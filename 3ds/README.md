@@ -1,6 +1,6 @@
 # Operation Grass Laydown - Nintendo 3DS
 
-Version 3.1 (Original 3DS), 3.0 (New 3DS)
+Version 3.2 (Original 3DS), 3.1 (New 3DS)
 
 Two CIAs. Install with FBI (or any CIA installer) on a console running custom firmware such as Luma3DS.
 
@@ -28,6 +28,12 @@ They have different title IDs, so both can be installed. In the larger memory mo
 
 The lower screen has your loadout and ammunition, a map, and the options. Everything on it works by touch or D-pad.
 
+## New in 3.2 (Original 3DS) and 3.1 (New 3DS)
+
+- **The enemy can fight a crouching man.** They looked for him along the half-metre cover grid, which swallows anyone low behind sandbags; when that says no, they now ask the real walls from their own eye height, as the player's bullets always have. They aim over the bags instead of into them, and the penalty for a small target is 18% where it was 45%. A man who changes target also has to spot the new one first.
+- `tests/crouch.cpp` measures it on all twelve maps: from behind cover, crouching takes 58 hits a minute against 76 standing (it was 35 against 74), and 4% of the enemies you can see are blind to you (it was 16%). Build it like `tests/test.cpp` and run `crouch assets/old check`.
+- **New icon and banner,** rendered from the PC version's soldiers.
+
 ## New in 3.1 (Original 3DS)
 
 - **Circle Pad Pro.** Turn it on in the options. The second pad looks, ZL aims, ZR and the accessory's R shoot. `source/cpp.cpp` holds all of it: a small thread of its own speaks to the accessory over infrared (`ir:USER`), so a slow or missing pad never holds a frame up. Every message is checked before it is believed; five unanswered questions in a row count as gone, everything held is let go, and it looks again once a second.
@@ -46,7 +52,7 @@ Everything since 2.1. The steps between are kept below under the numbers they ha
 - The original console also spends the time it has left over on more detail. Loading reads the card in larger pieces.
 - The rifles on the lower screen have seen some use.
 - **Maps always fit.** An original console keeps one place in memory for the ground, large enough for the largest map, so that going from a small one to a big one cannot fail however broken up the free memory is.
-- Consoles only see games they can play: 3.0 and 3.1 see each other, older versions do not.
+- Consoles only see games they can play: 3.0 and everything after it see each other, older versions do not.
 
 ## New in 2.5
 

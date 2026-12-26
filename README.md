@@ -1,6 +1,6 @@
 # Operation Grass Laydown
 
-**Version 3.1 for Original Nintendo 3DS / 2DS, version 3.0 for PC and New Nintendo 3DS**
+**Version 3.0 for PC, 3.2 for Original Nintendo 3DS / 2DS, 3.1 for New Nintendo 3DS**
 
 ![A street in Saigon, 30 April 1975](docs/screenshots/3.0-pc-saigon-street.jpg)
 
@@ -16,10 +16,10 @@ The Nintendo 3DS versions tell their own story, five years earlier, on a hill ca
 |---|---|
 | [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.0 |
 | [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.0 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, **version 3.1**, with Circle Pad Pro support |
-| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.0 |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.2, with Circle Pad Pro support |
+| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.1 |
 
-Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0 and 3.1 play together.
+Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0, 3.1 and 3.2 play together; the host's version decides how the enemy fights.
 
 **Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it)
 
@@ -171,7 +171,7 @@ It is made for the Original 3DS and the 3DS XL (each has its own model). Nintend
 
 ## Installing
 
-Install `OperationGrassLaydown-3DS.cia` with FBI on a console running custom firmware such as Luma3DS. It installs over 3.0 and keeps your settings and scores.
+Install `OperationGrassLaydown-3DS.cia` with FBI on a console running custom firmware such as Luma3DS. It installs over older versions and keeps your settings and scores.
 
 # New 3DS
 
@@ -192,6 +192,13 @@ For the New 3DS, New 3DS XL and New 2DS XL. It has a file of its own, because th
 Install `OperationGrassLaydown-New3DS.cia`. Both files can be on one console; they have different title IDs.
 
 # Both 3DS versions
+
+![The banner on the HOME menu](docs/screenshots/3ds-banner.png)
+
+**New in 3.2 (Original) and 3.1 (New 3DS):**
+
+- **Crouching no longer makes you invisible.** The enemy often could not see a man crouched behind sandbags who was looking straight at them, and aimed into the bags when they could. Now whoever you can see over the wall can usually see you. Crouching is still worth it: about a quarter fewer hits, where it used to be half.
+- **A new icon and banner** for the HOME menu, made from the game's own soldiers.
 
 - **Six battles:** Kestrel Hill, Bird Dog Hill and Saigon (1968 and 1975), and the same three grounds as jungle on 29 January 1973.
 - **The Road East,** a campaign in three stages about the day before Kestrel Hill, 30 January 1968. It can be played on either set of maps.
