@@ -1,6 +1,6 @@
 # Operation Grass Laydown
 
-**Version 3.0 for PC, 3.2 for Original Nintendo 3DS / 2DS, 3.1 for New Nintendo 3DS**
+**Version 3.0 for PC, 3.4 for Original Nintendo 3DS / 2DS, 3.3 for New Nintendo 3DS**
 
 ![A street in Saigon, 30 April 1975](docs/screenshots/3.0-pc-saigon-street.jpg)
 
@@ -16,12 +16,12 @@ The Nintendo 3DS versions tell their own story, five years earlier, on a hill ca
 |---|---|
 | [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.0 |
 | [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.0 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.2, with Circle Pad Pro support |
-| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.1 |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.4, with Circle Pad Pro support |
+| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.3 |
 
-Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0, 3.1 and 3.2 play together; the host's version decides how the enemy fights.
+Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0 and everything after it play together; the host's version decides how the enemy fights.
 
-**Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it)
+**Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it) - [Update history](#update-history)
 
 ## What 3.0 is about
 
@@ -195,6 +195,12 @@ Install `OperationGrassLaydown-New3DS.cia`. Both files can be on one console; th
 
 ![The banner on the HOME menu](docs/screenshots/3ds-banner.png)
 
+**New in 3.4 (Original) and 3.3 (New 3DS): if you have 3.0 or later, please update.**
+
+- **Scrambled screens and freezes are fixed.** Versions 3.0 to 3.2 (3.0 and 3.1 on the New 3DS) ran into a flaw of the 3DS graphics chip. Switch the console off and on once after using one of them: the chip stays confused until then. Found and confirmed on a real 2DS.
+- **Nothing floats any more.** Boots, helmets, signs and spirit houses have their posts and legs back, and the heap of loose parts in the middle of every map is gone.
+- **The speed counter also shows what is left over** of both processors, the graphics chip and all three kinds of memory.
+
 **New in 3.2 (Original) and 3.1 (New 3DS):**
 
 - **Crouching no longer makes you invisible.** The enemy often could not see a man crouched behind sandbags who was looking straight at them, and aimed into the bags when they could. Now whoever you can see over the wall can usually see you. Crouching is still worth it: about a quarter fewer hits, where it used to be half.
@@ -215,7 +221,7 @@ Install `OperationGrassLaydown-New3DS.cia`. Both files can be on one console; th
 | D-pad left / right / down | Reload / grenade / crouch |
 | START / SELECT | Pause / next page on the lower screen |
 
-**Tested in an emulator,** the Circle Pad Pro too. Frame rates here are the emulator's, which cannot measure the real graphics chip; earlier versions have run on a real 2DS. There is a speed counter in the options. If something looks wrong on your console, please open an issue with a photo.
+**Tested on a real 2DS:** the picture of the Original version. Everything else, the New 3DS version and the Circle Pad Pro among it, was tested in an emulator, which cannot measure the real graphics chip, so the frame rates here are the emulator's. If something looks wrong on your console, please open an issue with a photo; turn on the speed counter in the options first.
 
 Everything else, the history behind the maps and how it all fits: **[3ds/README.md](3ds/README.md)**.
 
@@ -241,9 +247,44 @@ Fonts: Barlow Condensed and Saira Stencil One (SIL Open Font License, see `docs/
 
 `src/kestrel.asm` (NASM, SSE2; also embeds `assets/people.bin`) holds the hottest loops: matrix multiply, frustum culling, occlusion raster and test, bullet-versus-box tests, audio mixing, particles and the packet hash. `src/asm_ref.cpp` has plain C++ versions, used on non-x86 CPUs and as the yardstick in the tests.
 
-## Earlier versions
+# Update history
 
-- **2.1 (3DS)** and **2.0 revision 2 (PC):** photographed surfaces, scanned objects, men you can tell apart, a Bird Dog over Sparrow.
-- **2.0:** the Saigon Campaign, the Road East, online play with a join code, civilians, half the memory.
+Every published version, newest first. Dates are when it came to this page.
 
-Pictures of those are in [docs/screenshots](docs/screenshots) as well; the ones that begin with `3.0` are current. Credits for the photographs, scans and people the game is built from: [docs/CREDITS.md](docs/CREDITS.md).
+## PC version
+
+| Version | What changed |
+|---|---|
+| **3.0**, 26 December 2026 | **The War of the Flags:** three new jungle maps set on 29 January 1973, the older ones stay. The Saigon Campaign rebuilt, with the wave 6 goal on the screen. The muted light of the war games of 2008. Worn rifles, muddy men who stand and walk like men, war damage and found things on every map. No bell, points or jokes when a man dies. |
+| **2.0, revision 2**, 25 December 2026 | Photographed surfaces and scanned objects. Sandbags, motorbikes, taxis and shop fronts remodelled. New light and sky. Hair, hats, glasses and builds, so that no two soldiers look alike. Less memory on every setting. |
+| **2.0**, 25 December 2026 | **The Saigon Campaign:** Saigon Outskirt, Urban Chaos and Palace, with films between them. Online play with a join code. Soldiers and civilians rebuilt. About half the memory. The first hill is called Osprey from here on. |
+| **First version**, 25 December 2026 | Osprey and Operation Grass Steel. Alone, with a squad, or up to 8 players on one network. |
+
+## Original 3DS and 2DS version
+
+| Version | What changed |
+|---|---|
+| **3.4**, 26 December 2026 | **Scrambled screens and freezes fixed** (3.0 to 3.2 had them). Nothing floats any more, and the heap of loose parts in the middle of every map is gone. The speed counter shows how much of the console is left over. |
+| **3.2**, 26 December 2026 | Enemies can see and hit a crouching man. New icon and banner. |
+| **3.1**, 26 December 2026 | Circle Pad Pro. |
+| **3.0**, 26 December 2026 | The three grounds again as jungle, 29 January 1973; the campaign on either set. Smoother edges, real shadows, photographed surfaces, smoke, fire and Hueys on the horizon. Darker light and mud on everybody. Reloading takes the magazine out. A compass, and a speed counter. |
+| **2.1**, 25 December 2026 | An O-1 Bird Dog pilot talks you through the third mission. Better and more varied men beside you. |
+| **2.0**, 25 December 2026 | **The Road East,** a campaign in three stages. |
+| **1.3**, 25 December 2026 | First version on this page: Kestrel Hill, Bird Dog Hill and Saigon, alone, with a squad, or 4 players over local wireless. |
+
+3.3 was a test version and was never published for the original consoles.
+
+## New 3DS version
+
+| Version | What changed |
+|---|---|
+| **3.3**, 26 December 2026 | **The cause of scrambled screens and freezes fixed** (3.0 and 3.1 had it). Nothing floats any more. The speed counter shows how much of the console is left over. |
+| **3.1**, 26 December 2026 | Enemies can see and hit a crouching man. New icon and banner. |
+| **3.0**, 26 December 2026 | Everything in 3.0 for the Original, and **Graphics: Quality** at 30 pictures a second or **Fast** at 60. Finer surfaces and skies, sharper ground, four-fold edge smoothing, more detail in sight. |
+| **2.1**, 25 December 2026 | The same as 2.1 for the Original. |
+| **2.0**, 25 December 2026 | The Road East, with more men, more attackers, mortars and longer films than the Original. |
+| **1.3**, 25 December 2026 | First version on this page. |
+
+3.2 was a test version and was never published for the New 3DS.
+
+More detail on every 3DS version: [3ds/README.md](3ds/README.md). Pictures are in [docs/screenshots](docs/screenshots). Credits for the photographs, scans and people the game is built from: [docs/CREDITS.md](docs/CREDITS.md).

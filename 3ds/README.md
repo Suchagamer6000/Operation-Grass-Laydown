@@ -1,6 +1,6 @@
 # Operation Grass Laydown - Nintendo 3DS
 
-Version 3.2 (Original 3DS), 3.1 (New 3DS)
+Version 3.4 (Original 3DS), 3.3 (New 3DS)
 
 Two CIAs. Install with FBI (or any CIA installer) on a console running custom firmware such as Luma3DS.
 
@@ -27,6 +27,14 @@ They have different title IDs, so both can be installed. In the larger memory mo
 | New 3DS, or Circle Pad Pro | C-Stick or second Circle Pad also looks, ZL / ZR also aim and shoot |
 
 The lower screen has your loadout and ammunition, a map, and the options. Everything on it works by touch or D-pad.
+
+## New in 3.4 (Original 3DS) and 3.3 (New 3DS)
+
+- **No four-bit picture in video memory.** A picture of four bits a pixel (ETC1, A4, L4) that lies in video memory and is read through texture unit 1 upsets the PICA200: every texture is read wrongly, in other programs too, until the console is switched off, or the chip stops. It is listed at [3dbrew, GPU pitfalls](https://www.3dbrew.org/wiki/GPU/Pitfalls), and no emulator shows it. Since 3.0 the wall atlas and the shine on the rifles did exactly that. `four()` in `source/gfx.cpp` now keeps all such pictures in main memory; video memory holds the ground, plants, smoke and skies.
+- The wait after a copy to video memory really waits. The library's own is satisfied by the signal the last screen left behind and came back after 58 of 1216 microseconds on a real 2DS.
+- **Nothing floats.** `tube()` in the map baker ignored where the object it belonged to stood, so posts, sticks and wheels of everything lay in one heap at the middle of the map. `tests/floating.cpp` looks for anything on a map that rests on nothing: Kestrel had 82 such things, now it has 4.
+- `vramtest/` is a small program that tests video memory on a real console by itself.
+- The speed counter shows what is left over. An original console has about 43 MB of ordinary memory that the game does not use yet.
 
 ## New in 3.2 (Original 3DS) and 3.1 (New 3DS)
 

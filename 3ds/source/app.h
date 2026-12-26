@@ -29,3 +29,6 @@ extern int vramSwaps;
 extern const char*loadStep; /* what was being read when something went wrong */
 // the Circle Pad Pro. state: 0 off, 1 looking for it, 2 there
 void cppUse(bool on); int cppState(); u32 cppKeys(); void cppStick(float&x,float&y);
+extern int picLevel;
+/* where the program is, for the watchdog of the test build */ extern volatile const char*mark; extern volatile u32 beat; extern bool noAA;
+float sndLoad();

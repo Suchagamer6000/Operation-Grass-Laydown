@@ -18,7 +18,7 @@ for v in ${1:-old new}; do
   F="-O2 -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -ffast-math -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -std=gnu++17 -D__3DS__ -I$DEVKITPRO/libctru/include -I$D/gen -w"; [ $v = new ] && F="$F -DNEW3DS"; F="$F $EXTRA"
   for c in game gfx snd net cpp main; do echo $c; done | xargs -P3 -I{} ${A}g++ $F -c source/{}.cpp -o $D/{}.o
   ${A}g++ -specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -Wl,--gc-sections $D/{game,gfx,snd,net,cpp,main}.o -x assembler-with-cpp $D/gen/world.s $D/gen/skin.s -x none -L$DEVKITPRO/libctru/lib -lcitro3d -lctru -lm -o $D/game.elf
-  if [ $v = new ]; then N="Operation Grass Laydown (New 3DS)"; I=0xF1973; X="178MB"; C=804MHz; L=true; K=true; O=OperationGrassLaydown-New3DS; V=3088; else N="Operation Grass Laydown"; I=0xF1968; X="Legacy"; C=268MHz; L=false; K=false; O=OperationGrassLaydown-3DS; V=3104; fi
+  if [ $v = new ]; then N="Operation Grass Laydown (New 3DS)"; I=0xF1973; X="178MB"; C=804MHz; L=true; K=true; O=OperationGrassLaydown-New3DS; V=3120; else N="Operation Grass Laydown"; I=0xF1968; X="Legacy"; C=268MHz; L=false; K=false; O=OperationGrassLaydown-3DS; V=3136; fi
   $BANNER makesmdh -s "$N" -l "$N" -p "The hill at eight o'clock" -i meta/icon.png -o $D/icon.smdh >/dev/null
   $BANNER makebanner -i meta/banner.png -a meta/banner.wav -o $D/banner.bnr >/dev/null
   $MAKEROM -f cia -ver $V -o "$OUT/$O.cia" -elf $D/game.elf -rsf meta/app.rsf -icon $D/icon.smdh -banner $D/banner.bnr -target t -exefslogo -DAPP_TITLE="GrassLaydown" -DAPP_CODE="CTR-P-OGL${v:0:1}" -DAPP_ID=$I -DAPP_ROMFS=$R -DAPP_MODE_EXT=$X -DAPP_CPU=$C -DAPP_L2=$L -DAPP_CORE2=$K
