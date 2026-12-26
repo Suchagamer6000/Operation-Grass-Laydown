@@ -16,11 +16,11 @@ for v in ${1:-old new}; do
     P=$D/pack; mkdir -p $P/f; mkdir -p $W/maps/old; for f in $ASSETS/old/*.map; do m=$W/maps/old/$(basename $f); [ $m -nt $f ] && [ $m -nt era.py ] && [ $m -nt order.py ] || { python3 era.py $f $m; python3 order.py $m; }; done; for f in $ASSETS/new/*.bin $W/maps/new/*.map $ASSETS/old/*.bin $W/maps/old/*.map; do n=$(basename $f); case $f in $ASSETS/old/*|$W/maps/old/*) q=$ASSETS/new/$n; case $n in *.map) q=$W/maps/new/$n;; esac; cmp -s $f $q && { rm -f $P/f/$n.z; continue; }; o=f/$n;; *) o=$n;; esac; [ $P/$o.z -nt $f ] || echo "python3 pack.py $f $P/$o.part && mv $P/$o.part $P/$o.z"; done | xargs -P4 -I{} sh -c '{}'; rm -f $R/*.bin $R/*.map; cp $P/*.z $R/; cp $P/f/*.z $R/f/
   fi
   F="-O2 -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -ffast-math -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -std=gnu++17 -D__3DS__ -I$DEVKITPRO/libctru/include -I$D/gen -w"; [ $v = new ] && F="$F -DNEW3DS"; F="$F $EXTRA"
-  for c in game gfx snd net main; do echo $c; done | xargs -P3 -I{} ${A}g++ $F -c source/{}.cpp -o $D/{}.o
-  ${A}g++ -specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -Wl,--gc-sections $D/{game,gfx,snd,net,main}.o -x assembler-with-cpp $D/gen/world.s $D/gen/skin.s -x none -L$DEVKITPRO/libctru/lib -lcitro3d -lctru -lm -o $D/game.elf
-  if [ $v = new ]; then N="Operation Grass Laydown (New 3DS)"; I=0xF1973; X="178MB"; C=804MHz; L=true; K=true; O=OperationGrassLaydown-New3DS; else N="Operation Grass Laydown"; I=0xF1968; X="Legacy"; C=268MHz; L=false; K=false; O=OperationGrassLaydown-3DS; fi
+  for c in game gfx snd net cpp main; do echo $c; done | xargs -P3 -I{} ${A}g++ $F -c source/{}.cpp -o $D/{}.o
+  ${A}g++ -specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -Wl,--gc-sections $D/{game,gfx,snd,net,cpp,main}.o -x assembler-with-cpp $D/gen/world.s $D/gen/skin.s -x none -L$DEVKITPRO/libctru/lib -lcitro3d -lctru -lm -o $D/game.elf
+  if [ $v = new ]; then N="Operation Grass Laydown (New 3DS)"; I=0xF1973; X="178MB"; C=804MHz; L=true; K=true; O=OperationGrassLaydown-New3DS; V=3072; else N="Operation Grass Laydown"; I=0xF1968; X="Legacy"; C=268MHz; L=false; K=false; O=OperationGrassLaydown-3DS; V=3088; fi
   $BANNER makesmdh -s "$N" -l "$N" -p "The hill at eight o'clock" -i meta/icon.png -o $D/icon.smdh >/dev/null
   $BANNER makebanner -i meta/banner.png -a meta/banner.wav -o $D/banner.bnr >/dev/null
-  $MAKEROM -f cia -ver 3072 -o "$OUT/$O.cia" -elf $D/game.elf -rsf meta/app.rsf -icon $D/icon.smdh -banner $D/banner.bnr -target t -exefslogo -DAPP_TITLE="GrassLaydown" -DAPP_CODE="CTR-P-OGL${v:0:1}" -DAPP_ID=$I -DAPP_ROMFS=$R -DAPP_MODE_EXT=$X -DAPP_CPU=$C -DAPP_L2=$L -DAPP_CORE2=$K
+  $MAKEROM -f cia -ver $V -o "$OUT/$O.cia" -elf $D/game.elf -rsf meta/app.rsf -icon $D/icon.smdh -banner $D/banner.bnr -target t -exefslogo -DAPP_TITLE="GrassLaydown" -DAPP_CODE="CTR-P-OGL${v:0:1}" -DAPP_ID=$I -DAPP_ROMFS=$R -DAPP_MODE_EXT=$X -DAPP_CPU=$C -DAPP_L2=$L -DAPP_CORE2=$K
   ls -la "$OUT/$O.cia"
 done

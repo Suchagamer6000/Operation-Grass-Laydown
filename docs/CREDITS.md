@@ -14,4 +14,4 @@ meshoptimizer by Arseny Kapoulkine (MIT licence, src/meshopt/LICENSE.md) makes t
 Looked at while modelling, not included in the game: photographs of Independence Palace (1967 and 2019) and of 22 Gia Long Street on Wikimedia Commons, and the Palace's own architecture page (dinhdoclap.gov.vn) for its height and lawn.
 
 ## Nintendo 3DS version
-Built with devkitARM, libctru, citro3d and tex3ds (devkitPro, zlib licence). Its asset baker uses meshoptimizer (Arseny Kapoulkine, MIT) and xatlas (Jonathan Young, MIT). Nothing from Nintendo is included.
+Built with devkitARM, libctru, citro3d and tex3ds (devkitPro, zlib licence). Its asset baker uses meshoptimizer (Arseny Kapoulkine, MIT) and xatlas (Jonathan Young, MIT). Nothing from Nintendo is included. What the Circle Pad Pro expects to hear was learned from [Red Viper](https://github.com/skyfloogle/red-viper) by Floogle and from the Azahar emulator; the code that speaks to it is this project's own.

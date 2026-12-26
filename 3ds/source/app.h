@@ -11,7 +11,7 @@ constexpr bool N3=false; constexpr int DYN=48000 /* room for the slow, safe way 
 #endif
 #define LUSH (!fastGfx) /* the photographed surfaces, on both consoles */
 #define HI (N3&&!fastGfx) /* the fine art is loaded */
-struct Opt{ u32 magic; float sens; u8 invY,assist,diff,fog,dist,grass,sixty,vol,music,aa,stereo,film,squad,crouchHold; u8 camp,meter; int best[T_OPEN]; int bestJ[T_OPEN]; u8 campJ,pad_[3]; }; extern Opt opt;
+struct Opt{ u32 magic; float sens; u8 invY,assist,diff,fog,dist,grass,sixty,vol,music,aa,stereo,film,squad,crouchHold; u8 camp,meter; int best[T_OPEN]; int bestJ[T_OPEN]; u8 campJ,cpp,pad_[2]; }; extern Opt opt;
 struct View{ V3 eye; float yaw=0,pitch=0,roll=0,fov=52; bool gun=false; bool letter=false; float shake=0; };
 enum{ SN_M16,SN_AK,SN_M60,SN_M14,SN_M1D,SN_CARB,SN_FAR,SN_BOOM,SN_BOOMFAR,SN_MAGOUT,SN_MAGIN,SN_BOLT,SN_DRY,SN_STEP0,SN_STEP1,SN_STEP2,SN_CRACK,SN_WHIZ,SN_DIRT,SN_FLESH,SN_HIT,SN_KILL,SN_PIN,SN_BOUNCE,SN_RADIO,SN_HURT,SN_HEART,SN_UI,SN_UIOK,SN_WAVE,SN_CLEAR,SN_FIRE,SN_CLICK,SN_PING,SN_PLANE,SN_COUGH,SN_WIND,SN_MUS };
 // sound (core 1)
@@ -27,3 +27,5 @@ u32 rgba(float r,float g,float b,float a=1); void rect(float x,float y,float w,f
 struct NetPeer{ char name[24]; u8 players,map; }; /* four people; the squad needs no radio */ extern NetPeer found[8]; extern int foundN; bool netInit(); void netExit(); bool netHost(int map,bool squad); void netInfo(int map,bool started); int netScan(); bool netJoin(int k); void netLeave(); int netPlayers(); int netSlot(); bool netLost(); void netSend(int to,const void*b,int n); int netRecv(void*b,int cap,int&from); extern const char*netErr; const char*netName(int slot);
 extern int vramSwaps;
 extern const char*loadStep; /* what was being read when something went wrong */
+// the Circle Pad Pro. state: 0 off, 1 looking for it, 2 there
+void cppUse(bool on); int cppState(); u32 cppKeys(); void cppStick(float&x,float&y);

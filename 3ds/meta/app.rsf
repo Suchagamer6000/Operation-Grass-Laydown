@@ -120,6 +120,7 @@ AccessControlInfo:
     - gsp::Lcd
     - hid:USER
     - ir:rst
+    - ir:USER
     - ndm:u
     - nwm::UDS
     - ptm:u

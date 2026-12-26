@@ -1,6 +1,6 @@
 # Operation Grass Laydown - Nintendo 3DS
 
-Version 3.0
+Version 3.1 (Original 3DS), 3.0 (New 3DS)
 
 Two CIAs. Install with FBI (or any CIA installer) on a console running custom firmware such as Luma3DS.
 
@@ -24,9 +24,14 @@ They have different title IDs, so both can be installed. In the larger memory mo
 | D-pad up | Use: take a gun, take ammunition, hold to revive |
 | D-pad left / right / down | Reload / grenade / crouch |
 | START / SELECT | Pause / next page on the lower screen |
-| New 3DS only | C-Stick also looks, ZL / ZR also aim and shoot |
+| New 3DS, or Circle Pad Pro | C-Stick or second Circle Pad also looks, ZL / ZR also aim and shoot |
 
 The lower screen has your loadout and ammunition, a map, and the options. Everything on it works by touch or D-pad.
+
+## New in 3.1 (Original 3DS)
+
+- **Circle Pad Pro.** Turn it on in the options. The second pad looks, ZL aims, ZR and the accessory's R shoot. `source/cpp.cpp` holds all of it: a small thread of its own speaks to the accessory over infrared (`ir:USER`), so a slow or missing pad never holds a frame up. Every message is checked before it is believed; five unanswered questions in a row count as gone, everything held is let go, and it looks again once a second.
+- Settings, scores and multiplayer are the same as in 3.0.
 
 ## New in 3.0
 
@@ -41,7 +46,7 @@ Everything since 2.1. The steps between are kept below under the numbers they ha
 - The original console also spends the time it has left over on more detail. Loading reads the card in larger pieces.
 - The rifles on the lower screen have seen some use.
 - **Maps always fit.** An original console keeps one place in memory for the ground, large enough for the largest map, so that going from a small one to a big one cannot fail however broken up the free memory is.
-- Consoles only see games of the same version.
+- Consoles only see games they can play: 3.0 and 3.1 see each other, older versions do not.
 
 ## New in 2.5
 

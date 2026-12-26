@@ -1,6 +1,6 @@
 # Operation Grass Laydown
 
-**Version 3.0 for PC, Original Nintendo 3DS / 2DS and New Nintendo 3DS**
+**Version 3.1 for Original Nintendo 3DS / 2DS, version 3.0 for PC and New Nintendo 3DS**
 
 ![A street in Saigon, 30 April 1975](docs/screenshots/3.0-pc-saigon-street.jpg)
 
@@ -16,10 +16,10 @@ The Nintendo 3DS versions tell their own story, five years earlier, on a hill ca
 |---|---|
 | [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.0 |
 | [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.0 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.0 |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, **version 3.1**, with Circle Pad Pro support |
 | [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.0 |
 
-Everybody in a multiplayer game needs version 3.0: the maps are not the ones older versions know.
+Everybody in a multiplayer game needs version 3.0 or later: the maps are not the ones older versions know. On the consoles 3.0 and 3.1 play together.
 
 **Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it)
 
@@ -156,7 +156,22 @@ For the Original 3DS, 3DS XL and 2DS: a console from 2011 with 80 MB for the gam
 - **Ground at twice the sharpness** where the fighting is, with stones, boot prints and leaves in it.
 - **It looks after itself:** if a frame runs late, detail draws in a little; if there is time left over, it goes up by as much as 30%.
 
-Install `OperationGrassLaydown-3DS.cia` with FBI on a console running custom firmware such as Luma3DS.
+## New in 3.1: Circle Pad Pro
+
+![The Circle Pad Pro in the options, and aiming with it](docs/screenshots/3.1-circle-pad-pro.png)
+
+Look around with the second Circle Pad, as on the C-Stick of a New 3DS, aim with ZL and shoot with ZR or the accessory's own R.
+
+1. Attach the Circle Pad Pro.
+2. In the game: **Options > Circle Pad Pro > On**. It says *Searching*, then *Connected*. The choice is remembered.
+
+The game reads the calibration stored in the accessory. If it is taken off or its battery runs out, all the normal buttons carry on working, a trigger that was held is let go, and it connects again by itself when it is back. It is off until you turn it on.
+
+It is made for the Original 3DS and the 3DS XL (each has its own model). Nintendo never supported it on the 2DS, whose shape does not fit it. The New 3DS has the C-Stick, ZL and ZR built in and does not need it.
+
+## Installing
+
+Install `OperationGrassLaydown-3DS.cia` with FBI on a console running custom firmware such as Luma3DS. It installs over 3.0 and keeps your settings and scores.
 
 # New 3DS
 
@@ -188,11 +203,12 @@ Install `OperationGrassLaydown-New3DS.cia`. Both files can be on one console; th
 | Circle Pad | Move. Push it all the way forward to run |
 | A B X Y | Look |
 | L / R | Aim / shoot |
+| C-Stick, ZL / ZR | Look, aim / shoot. New 3DS, or a Circle Pad Pro |
 | D-pad up | Use, take ammunition, hold to revive |
 | D-pad left / right / down | Reload / grenade / crouch |
 | START / SELECT | Pause / next page on the lower screen |
 
-**Tested in an emulator.** Frame rates here are the emulator's, which cannot measure the real graphics chip; earlier versions have run on a real 2DS. There is a speed counter in the options. If something looks wrong on your console, please open an issue with a photo.
+**Tested in an emulator,** the Circle Pad Pro too. Frame rates here are the emulator's, which cannot measure the real graphics chip; earlier versions have run on a real 2DS. There is a speed counter in the options. If something looks wrong on your console, please open an issue with a photo.
 
 Everything else, the history behind the maps and how it all fits: **[3ds/README.md](3ds/README.md)**.
 
