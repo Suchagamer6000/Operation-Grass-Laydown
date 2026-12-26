@@ -2,13 +2,13 @@
 #include "kmath.h"
 #include <vector>
 #include <functional>
-enum Layer:u8{ L_GRASS,L_DIRT,L_GRAVEL,L_SOIL,L_CONCRETE,L_BURLAP,L_PLANK,L_CORRUG,L_ODMETAL,L_BRICK,L_PLASTER,L_TILE,L_BARK,L_HAY,L_CAMO,L_KHAKI,L_SKIN,L_GUNMETAL,L_POLYMER,L_LAQUER,L_WEB,L_LEAF,L_PINE,L_BLADE,L_WHEAT,L_NET,L_WIRE,L_RUBBER,L_FLAG,L_MAP,L_CRATE,L_LEATHER,L_EYE,L_MITCH,L_BLACK,L_CHECK,L_BAMBOO,L_RICE,L_STENCIL,L_OLDCONC,L_STONE,L_BURNWOOD,L_BURNT,L_ASH,L_TARP,L_FLOORT,L_CROSS,L_PAINT,L_STUCCO,L_ASPHALT,L_PAVER,L_CLOTH,L_GLASS,L_HEDGE,L_SLATE,L_SHUTTER,L_SIGN,L_LAWN,L_ENAMEL,L_HAIR,L_COUNT };
+enum Layer:u8{ L_GRASS,L_DIRT,L_GRAVEL,L_SOIL,L_CONCRETE,L_BURLAP,L_PLANK,L_CORRUG,L_ODMETAL,L_BRICK,L_PLASTER,L_TILE,L_BARK,L_HAY,L_CAMO,L_KHAKI,L_SKIN,L_GUNMETAL,L_POLYMER,L_LAQUER,L_WEB,L_LEAF,L_PINE,L_BLADE,L_WHEAT,L_NET,L_WIRE,L_RUBBER,L_FLAG,L_MAP,L_CRATE,L_LEATHER,L_EYE,L_MITCH,L_BLACK,L_CHECK,L_BAMBOO,L_RICE,L_STENCIL,L_OLDCONC,L_STONE,L_BURNWOOD,L_BURNT,L_ASH,L_TARP,L_FLOORT,L_CROSS,L_PAINT,L_STUCCO,L_ASPHALT,L_PAVER,L_CLOTH,L_GLASS,L_HEDGE,L_SLATE,L_SHUTTER,L_SIGN,L_LAWN,L_ENAMEL,L_HAIR,L_FROND,L_BANANA,L_COUNT };
 struct Vtx{ V3 p; int8_t n[4]; int8_t t[4]; float uv[2]; u8 c[4]; u8 x[4]; u8 w[4]; }; // c=tint rgb + baked AO ; x=layer,sway,bone0,bone1 ; w=weights
 static_assert(L_COUNT<=64,"layers 64+ belong to the people"); static_assert(sizeof(Vtx)==40,"vertex layout");
 inline void packn(int8_t*o,V3 n){o[0]=(int8_t)lrintf(clampf(n.x,-1,1)*127);o[1]=(int8_t)lrintf(clampf(n.y,-1,1)*127);o[2]=(int8_t)lrintf(clampf(n.z,-1,1)*127);o[3]=0;}
 constexpr u8 L_CHAR=64; // layers from here index the photographic character textures
 struct Mesh{ // builder: set xf / layer / tint and add shapes
-  std::vector<Vtx> v; std::vector<u32> i; M4 xf=ident(); u8 layer=0; V3 tint{1,1,1}; float uvs=1; u8 sway=0; float round=0; int segs=1; float wear=0; bool lowSeg=false;
+  std::vector<Vtx> v; std::vector<u32> i; M4 xf=ident(); u8 layer=0; V3 tint{1,1,1}; float uvs=1; u8 sway=0; float round=0; int segs=1; float wear=0; bool lowSeg=false; float edge=0; /* how much this spot gets rubbed: rides along in the third weight */
   u32 vert(V3 p,V3 n,V3 t,float u,float w);
   void quad(V3 a,V3 b,V3 c,V3 d,float u0,float v0,float u1,float v1);          // a,b,c,d counter-clockwise
   void box(V3 mn,V3 mx,float tess=1e9f,int skip=0);                            // world-planar uvs, optional tessellation; skip bit0=bottom

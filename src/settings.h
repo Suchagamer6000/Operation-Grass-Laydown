@@ -3,7 +3,7 @@
 // Everything the options menu can change. Presets fill the graphics half; every knob can still be tweaked afterwards.
 struct Settings{
   int preset=2;            // 0 Potato 1 Low 2 Medium 3 High 4 Ultra 5 Custom
-  int look=0;              // 0 Modern '07  1 Gritty Pacific  2 Classic bloom  3 Neutral
+  int look=0;              // 0 World war, 2008  1 Gritty Pacific  2 Classic bloom  3 Full colour
   float renderDist=190;    // metres
   int fog=1;               // 0 thin 1 dynamic 2 heavy 3 custom
   float fogDensity=1.f;    // multiplier

@@ -24,6 +24,6 @@ struct Game{ Map m; int mapId=0,diff=1,me=0,humans=1; bool host=true,squad=false
   // hits a guest claims, sent to the host until acknowledged
   struct Claim{u8 id,gen,dmg,head;u8 seq;}; Claim claim[32]; int claimN=0; u8 claimSeq=0;
  private: void enemy(int i,float dt); void friendAI(int i,float dt); void director(float dt); void spawn(); void flow(); void fireAt(int i,int t,float dt); void die(Unit&a,int id,bool head,const V3&src); };
-const char* bulletin(int map,int wave); extern const char*MAPNAME[T_COUNT],*SECT[4]; const char*friendName(int map,int k); int saigonWave(int wave,int diff); int stageWave(int stage,int wave,int diff,bool rich); extern const int LASTWAVE[4]; int compass(int map); /* quarter turns between the map's front and north */
+extern int mapAlt; const char* bulletin(int map,int wave); extern const char*MAPNAME[T_COUNT],*SECT[4]; const char*friendName(int map,int k); int saigonWave(int wave,int diff); int stageWave(int stage,int wave,int diff,bool rich); extern const int LASTWAVE[4]; int compass(int map); /* quarter turns between the map's front and north */
 // ---- wireless packets
 constexpr int PK_MAX=1400; int packHost(Game&g,u8*b,const u8 ack[MAXP]); bool readHost(Game&g,const u8*b,int n,u32&lastEv,u8&ack); int packGuest(const Game&g,u8*b,bool big); bool readGuest(Game&g,int slot,const u8*b,int n,u8&ack);

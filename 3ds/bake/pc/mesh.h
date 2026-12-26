@@ -8,7 +8,7 @@ static_assert(L_COUNT<=64,"layers 64+ belong to the people"); static_assert(size
 inline void packn(int8_t*o,V3 n){o[0]=(int8_t)lrintf(clampf(n.x,-1,1)*127);o[1]=(int8_t)lrintf(clampf(n.y,-1,1)*127);o[2]=(int8_t)lrintf(clampf(n.z,-1,1)*127);o[3]=0;}
 constexpr u8 L_CHAR=64; // layers from here index the photographic character textures
 struct Mesh{ // builder: set xf / layer / tint and add shapes
-  std::vector<Vtx> v; std::vector<u32> i; M4 xf=ident(); u8 layer=0; V3 tint{1,1,1}; float uvs=1; u8 sway=0; float round=0; int segs=1; float wear=0; bool lowSeg=false;
+  std::vector<Vtx> v; std::vector<u32> i; M4 xf=ident(); u8 layer=0; V3 tint{1,1,1}; float uvs=1; u8 sway=0; float round=0; int segs=1; float wear=0; bool lowSeg=false; float edge=0; /* how much this spot gets rubbed: rides along in the third weight */
   u32 vert(V3 p,V3 n,V3 t,float u,float w);
   void quad(V3 a,V3 b,V3 c,V3 d,float u0,float v0,float u1,float v1);          // a,b,c,d counter-clockwise
   void box(V3 mn,V3 mx,float tess=1e9f,int skip=0);                            // world-planar uvs, optional tessellation; skip bit0=bottom

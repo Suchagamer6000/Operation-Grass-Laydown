@@ -1,14 +1,42 @@
-# Everything needed to download is in the downloads folder
+# Operation Grass Laydown
 
-# OPERATION GRASS LAYDOWN
+**Version 3.0 for PC, Original Nintendo 3DS / 2DS and New Nintendo 3DS**
 
-**PC Version 2.0, Revision 2**
+![A street in Saigon, 30 April 1975](docs/screenshots/3.0-pc-saigon-street.jpg)
 
 **North of Pleiku, Vietnam. Saturday 27 January 1973.** In Paris they have just signed the end of the war. The ceasefire starts at 0800 tomorrow, and whoever is standing on a hill at eight o'clock keeps it. Yours is an invented outpost called Osprey: a blockhouse the French poured in 1953, a wall that is mostly sandbags because nobody ever stopped shooting at it, half an aid station, and a handful of men. (The deadline and the scramble for ground before it, the "War of the Flags", are real.)
 
 A first-person wave-survival shooter in C++17 and x86-64 assembly. It aims for the look of the 2006-2010 console shooters and contains nothing taken from them. Buildings, weapons, vehicles, landscape, sound and music are made by the code. Surfaces, foliage and many small props are public-domain (CC0) photographs and scans from Poly Haven and ambientCG, and the people start from MakeHuman's CC0 bodies, faces and clothes, re-dyed and fitted with period kit; see `docs/CREDITS.md`.
 
-## Play
+The Nintendo 3DS versions tell their own story, five years earlier, on a hill called Kestrel.
+
+## Downloads
+
+| File | For |
+|---|---|
+| [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 3.0 |
+| [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 3.0 |
+| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | Original 3DS, 3DS XL and 2DS with custom firmware, version 3.0 |
+| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | New 3DS, New 3DS XL and New 2DS XL with custom firmware, version 3.0 |
+
+Everybody in a multiplayer game needs version 3.0: the maps are not the ones older versions know.
+
+**Contents:** [What 3.0 is about](#what-30-is-about) - [PC version](#pc-version) - [Original 3DS and 2DS](#original-3ds-and-2ds) - [New 3DS](#new-3ds) - [Both 3DS versions](#both-3ds-versions) - [Building it](#building-it)
+
+## What 3.0 is about
+
+War is not an adventure, and the game no longer treats it as one. Nothing cheers when a man dies. The light is that of the war games of 2008 on PC, and of the PlayStation 2 on the 3DS: one muted tint to a map, dark middles, and fire the only vivid thing left. The men are tired, muddy and all different; the places they fight over are full of what people left behind.
+
+On both, there is a second set of maps, **the War of the Flags**: Monday 29 January 1973, the first morning after the ceasefire, when ARVN and Viet Cong units were already fighting again over who held which hill and road. All the older maps are still there.
+
+| | |
+|---|---|
+| ![Bird Dog, 1973](docs/screenshots/3.0-pc-bird-dog-1973.jpg) | ![The road into Saigon](docs/screenshots/3.0-pc-saigon-road.jpg) |
+| ![Your squad](docs/screenshots/3.0-pc-squad.jpg) | ![Who you are up against](docs/screenshots/3.0-pc-enemy.jpg) |
+
+# PC version
+
+### Play
 
 - **Windows:** double-click `grass-laydown.exe`. It is one file with nothing to install. (SmartScreen may warn because the file is unsigned: *More info > Run anyway*.)
 - **Linux:** `sudo apt install libsdl2-2.0-0`, then `./grass-laydown`.
@@ -23,7 +51,7 @@ A first-person wave-survival shooter in C++17 and x86-64 assembly. It aims for t
 | C | crouch | Tab | scoreboard |
 | Z or Ctrl | prone | F3 / F11 / F12 | performance / fullscreen / screenshot |
 
-## Rifles
+### Rifles
 
 You start with the M16A1. Rifle stands in the hut, the bunker and the ammunition shed hold others; press **F** to swap, and yours stays behind.
 
@@ -33,7 +61,7 @@ You start with the M16A1. Rifle stands in the hut, the bunker and the ammunition
 
 One jeep inside the north wall still has a working **M40 106 mm recoilless rifle**: six rounds, refilled at any ammunition crate and after every wave.
 
-## Operation Grass Steel
+### Operation Grass Steel
 
 **Fire Support Base Steel, Route 14, Kontum Province. Late April 1972.** The Easter Offensive has brought tanks into the Central Highlands and the camp at Tan Canh has just been overrun with T-54s inside the wire. Steel is a small, raw, eight-month-old base: a bulldozed berm and ditch, timber bunkers, two dug-in shipping containers, a tent and a steel-plank landing pad. (Tan Canh and the tanks are real. Base Steel is invented.)
 
@@ -51,60 +79,39 @@ There is **no infantry on this map, only armour**, and rifles do nothing to it. 
 
 Aim down the tube: the sight has marks for 50, 100 and 150 metres. Low hits on the side can knock a track off; the crew keeps fighting. Tank turrets turn slowly, so keep moving. Ignore them and they will drive in through the gates. Boone, Reyes, Tran and Kowalski carry launchers here too. Works alone, with the squad, and with 8 players over Wi-Fi.
 
-![The road into Saigon](docs/screenshots/08-saigon-into-the-city.png)
-
-## Downloads
-| File | For |
-|---|---|
-| [Windows](downloads/Operation-Grass-Laydown-Windows.zip) | 64-bit Windows PC, version 2.0 revision 2 |
-| [Linux](downloads/Operation-Grass-Laydown-Linux.tar.gz) | 64-bit Linux PC, version 2.0 revision 2 |
-| [Original 3DS / 2DS](downloads/OperationGrassLaydown-3DS.cia) | version 2.1, see [3ds/README.md](3ds/README.md) |
-| [New 3DS / New 2DS XL](downloads/OperationGrassLaydown-New3DS.cia) | version 2.1, see [3ds/README.md](3ds/README.md) |
-
-More pictures are in [docs/screenshots](docs/screenshots).
-
-## New in revision 2
-
-- **Real materials.** Walls, ground, planks, sacking, brick, asphalt, leaves and grass are photographs of the real thing now. Up close the same photograph comes back finer, so a wall in your face still has grain.
-- **Real objects.** Scanned ammunition crates and cans, oil drums, jerrycans, tyres, suitcases, beds, furniture and rocks. Sandbags are sewn, tied and slumped. New Honda Cubs, Renault 4CV taxis, cyclos, louvred shutters and iron balconies for Saigon.
-- **New light.** Clear air, blue sky, strong sun, light bouncing off the ground, contact shadows from Medium up. The Palace stands in the morning sun it had.
-- **Soldiers you can tell apart.** Regulation haircuts, moustaches, goatees, light beards, boonie hats, headbands, army glasses, cigarettes, field dressings, towels, dog tags, different builds and skin. Boone, Reyes, Tran and Kowalski always look like themselves.
-- **Less memory again:** see "Memory and speed".
-- **A quieter screen:** smaller titles, and names only where you are looking.
-
-## New in version 2.0
-
-- **The Saigon Campaign:** three missions with cutscenes (below).
-- **The people were rebuilt:** shirts and shoulders to the size of real men, helmets that fit, rifles held at the low ready with the butt by the shoulder, stubble, dirt, sweat, faded cloth, and faces shaded by the helmet brim.
-- **Play with anyone, anywhere:** host an online server from your own computer and send friends a join code (below).
-- **The civilians were redone:** white blouses and dark trousers, hats that stay on, bundles, children, a proper run. Fire on them and the game stops you: this will not be tolerated. Three times and you are relieved of command; each attack you hold wins one back.
-- **Everybody hostile in Saigon wears a uniform,** as most of them did by 1975, so you can tell who is who.
-- **The hill is called Osprey now.** Kestrel Hill belongs to the 3DS version, where it has a story of its own.
-- **Half the memory or less,** and roughly half the triangles, with a picture that is all but identical. See "Memory and speed".
-
-## The Saigon Campaign
+### The Saigon Campaign
 
 Three missions with cutscenes between them, played alone with your men beside you. 29 and 30 April 1975. You carry several guns: **1 to 6**, the mouse wheel or **Q** change weapon, and **F** at a rack adds that gun to what you carry. Space skips a cutscene.
 
 1. **Saigon Outskirt.** Highway 1, a barricade, two ditches and **16 men**. The attacks grow to 90; at the fifth the last supply truck has gone. When every gun you carry is empty, or you are about to die, a jeep comes up the road from the city and an officer orders everybody in. (In the first attack your men can still pick you up.) You ride into Saigon.
-2. **Urban Chaos.** The street in front of 22 Gia Long Street with **24 men**. Civilians run for the gate through your line while Viet Cong infantry and armour come down three streets. The CIA keeps you supplied, so ammunition never runs out. Six attacks. Lose 20 civilians and the mission is over. Watch your fire.
+2. **Urban Chaos.** The street in front of 22 Gia Long Street with **24 men**. Civilians run for the gate through your line while Viet Cong infantry and armour come down three streets. The CIA keeps you supplied, so ammunition never runs out. **Hold the street through wave 6 and you fall back to the palace**; the screen counts them. Lose 20 civilians and the mission is over. Watch your fire.
 3. **Palace.** The front lawn of Independence Palace with **32 men** carrying a mix of every weapon. The supplies stop at the second attack and the men run out one by one. There is no way to win this one.
 
 **How close to the real places?** The Palace is modelled from photographs taken in 1967 and 2019 and its published height of 26 m: rubble podium, slate ground floor, 22 bays, three rows of "stone bamboo" screens, the double balcony and the flared pavilion. The lawn follows the 1967 picture and the published 102 m. 22 Gia Long Street (the Pittman Apartments, where the famous helicopter picture was taken) follows photographs of its facade and lift shaft, with the cathedral's spires behind it. The surrounding streets are typical of the city, not copies of particular blocks, and distances between places are shortened. No photograph is used in the game.
 
 **What is invented:** the roadblock, the street battle and the stand on the lawn, and everyone with a name. By most accounts the Palace itself was not fought over. **What is real:** Xuan Loc, the airlift from the roofs, and the tanks at the Palace gates on 30 April.
 
-## Memory and speed
+### New in PC 3.0
 
-Measured at 1080p on a computer without a graphics card, where everything counts as main memory: **Medium about 295 to 325 MB, High about 345 to 375 MB**. An empty window alone takes 103 MB there. A real graphics driver will differ. Turn on the performance readout in the options to see memory, graphics data and what the culling is doing, or run with `--frames 60 --mem` for a full breakdown.
+- **Three new maps: the War of the Flags.** Monday 29 January 1973, the first morning after the ceasefire, when ARVN and Viet Cong units were already fighting again over who held which hill and road. *Kestrel 1973*, *Bird Dog 1973* and *The Palm Road 1973* are jungle ground with real plants: palms, canopy trees, bamboo, banana and fern. You fight beside ARVN soldiers. The dates and the fighting over flags are real; the three places are invented. The older maps are all still there.
+- **The light of 2008.** Captures of World at War, Black Ops and Call of Duty 4 were measured, and the picture was tuned toward those numbers: about half the old colour, one tint to a map, dark middles, pale worn highlights. Fire is the only vivid thing left. Options > Graphics > Look has the old picture as *Full colour*.
+- **War damage on every map:** shell scars, blood, burnt and splintered timber, roofing blown off, burst sandbags, brass and empty magazines where men have been firing, and the dead under ponchos.
+- **Soldiers who have been out for days:** mud caked up the shins with a torn edge, knees, seats and elbows ground in, spatter, sweat, faces nobody has washed.
+- **Rifles that have been used.** Edges rubbed down to bare steel in patches, rust and dirt where a rag does not reach, wood gone dark and dull where hands hold it. The plastic shine is gone. (The M16's stock and handguard really are fibreglass; they are scuffed and matte now.)
+- **Men, not mannequins.** They stand with their weight on one leg, slump, look about, and carry a rifle four different ways; hips and shoulders move against each other when they walk. Jaws, cheeks, noses and brows differ from man to man, and nobody has slept.
+- **What they carry:** rice tubes across the chest, stick grenades, leaves pushed into helmet nets and packs, flashlights, smoke grenades, taped knives.
+- **Places somebody lives in:** field radios, telephone wire between positions, rucksacks, stretchers, cooking fires, washing lines, hammocks, rifles laid beside the dead, thousands of fallen leaves. The howitzer at Osprey has its breech, sight, hinges, rivets and spent brass.
+- **The Saigon campaign, rebuilt to the same standard.** The road in: shelled houses still smoking, palms, and everything the people running past dropped. The street: shell holes down to the brick, soot, broken glass, sagging wires, burnt embassy papers, and the uniforms ARVN soldiers took off and left behind on 30 April 1975 (that happened). The palace: a lawn torn up by tank tracks, fallen railings.
+- **Found things,** scattered differently on every map: a rifle and helmet over a grave, a spirit shrine, a guitar, a doll, a shaving mirror on a post, a card game nobody finished, a letter and broken spectacles, a transistor radio, boots drying on sticks, a mine sign.
+- **Nothing cheers any more.** No bell and no points on the screen when a man dies. The feed names only your own dead. The radio says what the morning was like.
 
-- **Culling:** view-frustum, then software occlusion (walls are drawn into a tiny 256x128 depth buffer on the CPU) for buildings, ground, grass, people, vehicles, props and smoke. Shadow maps skip everything whose shadow cannot land on something you can see.
-- **Distance detail:** every piece of a map has two lighter versions for distance and two for shadow maps, sharing the same vertices. No surface moves by more than about a pixel. Zooming a scope brings the detail back.
-- **Stamps:** anything that appears many times (sandbags, crates, scooters, shutters) is stored once and drawn many times. One more sandbag costs 32 bytes.
-- **Textures** are unpacked one layer at a time and block-compressed (BC1, BC3, BC5): a quarter to an eighth of the size. Art baked into the program is handed back to the system once it has been read.
-- **Only one map in memory,** and only on the graphics card. Tanks, trucks and helicopters are built only for the maps that use them.
+### Modes
 
-## Playing online
+- **Squad.** Four AI squadmates. A director scores the threat on each side from enemies somebody has *actually seen* and sends three of them to the heaviest push. The fourth always walks the perimeter, stops to fight what he finds, and radios it in. If he falls, another man takes the route. Squadmates can be revived, and they can revive you.
+- **Independent.** Only you. Enemies have to see or hear you. Crouch or go prone in wheat and grass and they lose you; sprinting and firing give you away. Hide for too long and the search tightens around you.
+- **Local multiplayer.** Up to 8 players on one Wi-Fi, in either mode. One player picks *Host a game*; it shows up by itself on the others' screens, or they type the IP shown in the lobby. Friends can join mid-battle. If nobody can see the host, allow the game through the host's firewall (UDP port 19830). Guest and school Wi-Fi often blocks devices from seeing each other.
+
+### Playing online
 
 **To host:** Multiplayer, *Who can join: Online*, HOST ONLINE. The game asks your router to open a port (UPnP or NAT-PMP), finds out what address the internet sees, and shows a **join code** such as `A414B-82DEV-130K6`. Send it to your friends. Your computer is the server: when you leave, the game ends and the port is closed again.
 
@@ -114,13 +121,7 @@ Measured at 1080p on a computer without a graphics card, where everything counts
 
 Good to know: the host's internet address is inside the code, so only give it to people you trust. To learn that address the game sends one tiny question to a public address service (Google's or Cloudflare's STUN server) and nothing else. Strangers without the code are ignored. If Windows asks about the firewall, allow it. Forwarding UDP port 19830 by hand also works.
 
-## Modes
-
-- **Squad.** Four AI squadmates. A director scores the threat on each side from enemies somebody has *actually seen* and sends three of them to the heaviest push. The fourth always walks the perimeter, stops to fight what he finds, and radios it in. If he falls, another man takes the route. Squadmates can be revived, and they can revive you.
-- **Independent.** Only you. Enemies have to see or hear you. Crouch or go prone in wheat and grass and they lose you; sprinting and firing give you away. Hide for too long and the search tightens around you.
-- **Local multiplayer.** Up to 8 players on one Wi-Fi, in either mode. One player picks *Host a game*; it shows up by itself on the others' screens, or they type the IP shown in the lobby. Friends can join mid-battle. If nobody can see the host, allow the game through the host's firewall (UDP port 19830). Guest and school Wi-Fi often blocks devices from seeing each other.
-
-## Performance options
+### Performance options
 
 | Mode | Render scale | Textures | Shadows | Grass | Extras | Distance |
 |---|---|---|---|---|---|---|
@@ -130,15 +131,74 @@ Good to know: the host's internet address is inside the code, so only give it to
 | High | 100% | 512 | 3 cascades | dense | + ambient occlusion, sun shafts | 280 m |
 | Ultra | 100% | 512 | 3 x 3072 | full | + 4x MSAA | 360 m |
 
-Every setting can also be changed by itself. There are three maps: **Osprey** (384 m), **Osprey small** (176 m, fewer enemies, for weak PCs) and **Operation Grass Steel** (384 m). Render distance is a slider, and fog can be thin, dynamic weather, heavy or custom. Thick fog also pulls in the draw distance, so it runs faster, and it shortens how far enemies can see. *Look* switches the colour grade: Modern '07, Gritty '45, Classic Glow, Neutral.
+Every setting can also be changed by itself. There are nine maps: **Osprey** (384 m), **Osprey small** (176 m, fewer enemies, for weak PCs), **Operation Grass Steel** (384 m), the three of the War of the Flags, and the three of the Saigon Campaign. Render distance is a slider, and fog can be thin, dynamic weather, heavy or custom. Thick fog also pulls in the draw distance, so it runs faster, and it shortens how far enemies can see. *Look* switches the colour grade: War, 2008 (the one the game is made for), Gritty '45, Classic Glow, Full colour.
 
 **Occlusion culling:** each frame the CPU draws the nearest walls into a tiny 256x128 depth buffer and skips anything fully hidden behind them, on top of frustum and distance culling.
 
-## Assembly
+### Memory and speed
 
-`src/kestrel.asm` (NASM, SSE2; also embeds `assets/people.bin`) holds the hottest loops: matrix multiply, frustum culling, occlusion raster and test, bullet-versus-box tests, audio mixing, particles and the packet hash. `src/asm_ref.cpp` has plain C++ versions, used on non-x86 CPUs and as the yardstick in the tests.
+Measured at 1080p on a computer without a graphics card, where everything counts as main memory: **Medium about 295 to 400 MB, High about 385 to 415 MB**, depending on the map, and up to 440 MB for a moment while one loads. An empty window alone takes 103 MB there. A real graphics driver will differ. Turn on the performance readout in the options to see memory, graphics data and what the culling is doing, or run with `--frames 60 --mem` for a full breakdown.
 
-## Build
+- **Culling:** view-frustum, then software occlusion (walls are drawn into a tiny 256x128 depth buffer on the CPU) for buildings, ground, grass, people, vehicles, props and smoke. Shadow maps skip everything whose shadow cannot land on something you can see.
+- **Distance detail:** every piece of a map has two lighter versions for distance and two for shadow maps, sharing the same vertices. No surface moves by more than about a pixel. Zooming a scope brings the detail back.
+- **Stamps:** anything that appears many times (sandbags, crates, scooters, shutters) is stored once and drawn many times. One more sandbag costs 32 bytes.
+- **Textures** are unpacked one layer at a time and block-compressed (BC1, BC3, BC5): a quarter to an eighth of the size. Art baked into the program is handed back to the system once it has been read.
+- **Only one map in memory,** and only on the graphics card. Tanks, trucks and helicopters are built only for the maps that use them.
+
+# Original 3DS and 2DS
+
+![Original 3DS](docs/screenshots/3.0-original-3ds.png)
+
+For the Original 3DS, 3DS XL and 2DS: a console from 2011 with 80 MB for the game and a graphics chip that has no pixel shaders. It runs at **30 frames a second** in the emulator, on every map, with up to 48 enemies alive on the hills and 60 in Saigon.
+
+- **Video memory worked the way PlayStation 2 games worked it.** The six megabytes beside the graphics chip hold whatever paints most of the screen at the moment, and pictures change places between two frames when you take up another rifle or the enemy reaches the wall.
+- **Half the work for the same soldier.** Models are stored so that the chip reuses the corners it has just worked out. What that saved went back into rounder men and twice the things lying about.
+- **Ground at twice the sharpness** where the fighting is, with stones, boot prints and leaves in it.
+- **It looks after itself:** if a frame runs late, detail draws in a little; if there is time left over, it goes up by as much as 30%.
+
+Install `OperationGrassLaydown-3DS.cia` with FBI on a console running custom firmware such as Luma3DS.
+
+# New 3DS
+
+![New 3DS](docs/screenshots/3.0-new-3ds.png)
+
+For the New 3DS, New 3DS XL and New 2DS XL. It has a file of its own, because the faster processor and the larger memory (178 MB for the game) are put to use:
+
+| | Original 3DS / 2DS | New 3DS |
+|---|---|---|
+| Frame rate | 30 | **Quality** 30, or **Fast** 60, switched in the options at any time |
+| Polygons in a soldier, close by | about 2,100 enemy, 2,800 friend | about 3,450 enemy, 4,800 friend |
+| Attackers at once in Saigon | 60 | 90 |
+| Attackers at once in the campaign | 46 | 80 |
+| Men beside you in the campaign | 5 | 8 |
+| Edges smoothed | twice | four times |
+| Also | | mortar fire, longer films, details in sight from further off, C-Stick and ZL / ZR |
+
+Install `OperationGrassLaydown-New3DS.cia`. Both files can be on one console; they have different title IDs.
+
+# Both 3DS versions
+
+- **Six battles:** Kestrel Hill, Bird Dog Hill and Saigon (1968 and 1975), and the same three grounds as jungle on 29 January 1973.
+- **The Road East,** a campaign in three stages about the day before Kestrel Hill, 30 January 1968. It can be played on either set of maps.
+- **Local wireless for up to 4 players,** Original and New consoles together, no router needed.
+- **First start:** the game checks the graphics chip one step at a time. If a step ever freezes, the next start draws that part a safer way.
+
+| Control | Action |
+|---|---|
+| Circle Pad | Move. Push it all the way forward to run |
+| A B X Y | Look |
+| L / R | Aim / shoot |
+| D-pad up | Use, take ammunition, hold to revive |
+| D-pad left / right / down | Reload / grenade / crouch |
+| START / SELECT | Pause / next page on the lower screen |
+
+**Tested in an emulator.** Frame rates here are the emulator's, which cannot measure the real graphics chip; earlier versions have run on a real 2DS. There is a speed counter in the options. If something looks wrong on your console, please open an issue with a photo.
+
+Everything else, the history behind the maps and how it all fits: **[3ds/README.md](3ds/README.md)**.
+
+# Building it
+
+## PC
 
 ```
 sudo apt install g++ cmake nasm libsdl2-dev libgl-dev
@@ -152,5 +212,15 @@ Command line: `--squad --solo --small --normal --steel --mission 1-3 --preset 0-
 
 Fonts: Barlow Condensed and Saira Stencil One (SIL Open Font License, see `docs/`). SDL2 is under the zlib license.
 
-## Nintendo 3DS
-There is a separate version for the Original and New 3DS in `3ds/`; see `3ds/README.md`.
+**Nintendo 3DS:** `3ds/build.sh`, with devkitPro; see [3ds/README.md](3ds/README.md).
+
+## Assembly
+
+`src/kestrel.asm` (NASM, SSE2; also embeds `assets/people.bin`) holds the hottest loops: matrix multiply, frustum culling, occlusion raster and test, bullet-versus-box tests, audio mixing, particles and the packet hash. `src/asm_ref.cpp` has plain C++ versions, used on non-x86 CPUs and as the yardstick in the tests.
+
+## Earlier versions
+
+- **2.1 (3DS)** and **2.0 revision 2 (PC):** photographed surfaces, scanned objects, men you can tell apart, a Bird Dog over Sparrow.
+- **2.0:** the Saigon Campaign, the Road East, online play with a join code, civilians, half the memory.
+
+Pictures of those are in [docs/screenshots](docs/screenshots) as well; the ones that begin with `3.0` are current. Credits for the photographs, scans and people the game is built from: [docs/CREDITS.md](docs/CREDITS.md).

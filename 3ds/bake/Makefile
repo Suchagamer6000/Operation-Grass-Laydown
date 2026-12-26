@@ -19,4 +19,4 @@ $(O)/ext_xatlas.o: $(LIBS)/xatlas/source/xatlas/xatlas.cpp
 $(O)/bake: $(O)/bake.o $(O)/core.o $(O)/maps.o $(PC:%=$(O)/pc_%.o) $(O)/ext_simplifier.o $(O)/ext_allocator.o $(O)/ext_xatlas.o
 	g++ $^ -o $@ $(shell sdl2-config --libs) -lGL -lz -lpthread
 .PRECIOUS: $(O)/%.o
-$(O)/maps.o: saigon.inc
+$(O)/maps.o: hud.inc saigon.inc

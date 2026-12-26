@@ -13,7 +13,7 @@ void MapB::flagUS(V3 p,float h){ cylr(p,.05f,h,ATL_PLASTER,{.9f,.9f,.85f}); V3 a
 void MapB::scatter(float X0,float X1,float Z0,float Z1,int n){ Rng keep=r; det=true; for(int k=0;k<n;k++){V3 p(r.r(X0,X1),0,r.r(Z0,Z1));p.y=hz(p.x,p.z);bool in=false;for(auto&b:box)if(p.x*100>b.mn[0]-20&&p.x*100<b.mx[0]+20&&p.z*100>b.mn[2]-20&&p.z*100<b.mx[2]+20)in=true;if(in)continue;int q=r.i(4);if(q==0)crateB(p,r.r(0,3),.4f,false);else if(q==1)bag(p-V3(0,.05f,0),r.r(0,3),.9f);else rock(p-V3(0,.02f,0),r.r(.05f,.15f),r.r(.05f,.13f),ATL_CONC);} det=false; r=keep; }
 static const V3 LATERITE(.52f,.30f,.18f),LATDARK(.38f,.22f,.145f); // the red earth of Pleiku
 // ---- one: a dirt road, first light
-void MapB::road(){ L={norm(V3(.42f,.24f,-.87f)),V3(1.18f,.74f,.46f),V3(.42f,.43f,.50f),V3(.70f,.55f,.46f),.0112f};
+void MapB::road(){ L={norm(V3(.42f,.24f,-.87f)),V3(1.45f,.95f,.60f),V3(.27f,.33f,.45f),V3(.56f,.55f,.55f),.0088f};
   terrain([&](float x,float z){ float a=fabsf(x-2.2f*sinf(z*.045f)); float n=(fbm(x*.045f+31,z*.045f+6,43,3)-.5f); float h=n*2.6f*sstep(8,22,a)+6.5f*sstep(30,62,fabsf(x)+n*10)+1.3f*sstep(9,16,a)*(z<-14?1.f:sstep(18,30,a)); if(a<3.6f)h=.10f; else if(a<8.4f){float t=a<5.2f?(a-3.6f)/1.6f:a>6.4f?(8.4f-a)/2.0f:1; h=lerp(a<5.2f?.10f:h*.5f,-.75f,clampf(t,0,1));} return h; },64);
   auto P=[&](float x,float z){return V3(x,hz(x,z),z);}; auto cx=[](float z){return 2.2f*sinf(z*.045f);}; const V3 W(1,1,1);
   // the roadblock: two walls that overlap, so a truck can crawl through and a man cannot run
@@ -31,7 +31,7 @@ void MapB::road(){ L={norm(V3(.42f,.24f,-.87f)),V3(1.18f,.74f,.46f),V3(.42f,.43f
   farK=1; openFn=[=](float x,float z,float m){float a=fabsf(x-cx(z));return a>8.6f+m*.3f&&!(z>-1&&z<17&&fabsf(x)<22+m);}; wheatFn=[](float x,float z){return x>24&&x<52&&z>-46&&z<-14;}; treeFn=[=](float x,float z){return fabsf(x-cx(z))>13&&!(z>-10&&z<18&&fabsf(x)<25);};
   mudFn=[=](float X,float Z,float n1,float n2,float n3,V3&di){ float a=fabsf(X-cx(Z)); di=lerp(LATDARK,LATERITE,clampf(n2*.9f+n3*.35f,0,1)); if(fabsf(a-1.25f)<.36f)di=di*.80f; if(a>4.4f&&a<7.6f)di=lerp(di,LATDARK*.75f,.6f); float m=1-sstep(7.4f,10.5f,a+(n1-.5f)*4); return std::max(m,(1-sstep(19,26,fabsf(X)+(n1-.5f)*8))*((Z>-3&&Z<19)?.85f:0.f)); }; }
 // ---- two: the edge of Pleiku, afternoon, burning
-void MapB::outskirts(){ coarse=2.6f;fine=1.25f; /* fourteen houses: spend the triangles where they are seen */ L={norm(V3(-.62f,.50f,-.30f)),V3(1.04f,.84f,.60f),V3(.47f,.45f,.45f),V3(.60f,.52f,.44f),.0150f};
+void MapB::outskirts(){ coarse=2.6f;fine=1.9f; /* fourteen houses: spend the triangles where they are seen */ L={norm(V3(-.62f,.50f,-.30f)),V3(1.62f,1.32f,.92f),V3(.33f,.40f,.50f),V3(.60f,.65f,.68f),.0082f};
   terrain([&](float x,float z){ float n=(fbm(x*.05f+11,z*.05f+19,47,3)-.5f); float a=fabsf(x); return n*1.6f*sstep(24,36,std::max(a,z<-30?a+(-30-z)*.8f:a))+2.6f*sstep(40,62,a+n*8)-.02f; },64);
   auto P=[&](float x,float z){return V3(x,hz(x,z),z);}; const V3 W(1,1,1); const V3 CO[6]={{1.10f,.98f,.70f},{.86f,1.0f,.98f},{1.08f,1.04f,.96f},{1.10f,.84f,.72f},{.90f,1.0f,.80f},{1.0f,.92f,.86f}};
   struct H_{float x0,x1,z0,z1;int k,f,c;}; for(auto q:{H_{-13.5f,-6.2f,-33,-26.5f,2,1,0},H_{6.4f,13.6f,-30,-23,0,3,1},H_{-14,-6.2f,-22,-15,0,1,2},H_{6.4f,12.4f,-18.5f,-12,2,3,3},H_{-12.6f,-6.2f,-9.5f,-3,0,1,4},H_{6.4f,14.2f,-7.5f,-.8f,0,3,5},H_{-14.2f,-6.2f,5.5f,12.5f,0,1,1},H_{6.4f,13.4f,5.f,12.f,2,3,0},H_{-13.4f,-6.2f,17,24,0,1,3},H_{6.4f,14,17,24.5f,0,3,2},H_{-27,-20.5f,-13,-6,1,1,5},H_{20.5f,27,-15,-8.5f,1,3,4},H_{-27.5f,-21,7,14,0,1,0},H_{21,28,6,13,0,3,1}})house(q.x0,q.x1,q.z0,q.z1,CO[q.c],q.k,q.f);
@@ -50,7 +50,7 @@ void MapB::outskirts(){ coarse=2.6f;fine=1.25f; /* fourteen houses: spend the tr
   farK=1; openFn=[](float x,float z,float m){return fabsf(x)>29+m||(z<-37-m&&fabsf(x)>7+m)||(fabsf(x)>15.5f&&fabsf(x)<19.5f&&z<-24);}; wheatFn=[](float,float){return false;}; treeFn=[](float x,float z){return fabsf(x)>30||(z<-38&&fabsf(x)>9);};
   mudFn=[](float X,float Z,float n1,float n2,float n3,V3&di){ float a=fabsf(X); di=lerp(LATDARK,LATERITE,clampf(n2*.9f+n3*.35f,0,1)); if(a<5.4f){V3 as=lerp(V3(.36f,.30f,.26f),V3(.46f,.37f,.30f),n2);float ck=fbm(X*1.6f,Z*.7f,93,3);if(fabsf(ck-.5f)<.014f)as=as*.6f;di=lerp(di,as,1-sstep(4.2f,5.3f,a+(n1-.5f)*1.4f));} return std::max(1-sstep(27,33,a+(n1-.5f)*9),1-sstep(5,8,a)); }; }
 // ---- three: Sparrow, dug into the side of a hill, the same night
-void MapB::sparrow(){ L={norm(V3(.52f,.62f,-.58f)),V3(.40f,.48f,.66f),V3(.200f,.240f,.340f),V3(.085f,.105f,.155f),.0135f};
+void MapB::sparrow(){ L={norm(V3(.52f,.62f,-.58f)),V3(.50f,.64f,.88f),V3(.125f,.170f,.270f),V3(.060f,.090f,.135f),.0105f};
   terrain([&](float x,float z){ float n=(fbm(x*.05f+41,z*.05f+27,53,3)-.5f); float back=z-3.5f*cosf(x*.06f); float h=21.f*sstep(13.f,52.f,back+n*6)*(.82f+.18f*cosf(x*.035f)); h-=5.2f*sstep(-15.f,-46.f,z+n*7); h+=n*2.6f*sstep(17,30,std::max(fabsf(x),-z)); h-=2.2f*sstep(24,52,fabsf(x))*(1-sstep(10,30,z)); return h; },64);
   auto P=[&](float x,float z){return V3(x,hz(x,z),z);}; const V3 W(1,1,1);
   // the line: a shallow crescent of bags with its back to the slope

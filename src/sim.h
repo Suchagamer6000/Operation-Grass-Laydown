@@ -27,7 +27,7 @@ enum EvT:u8{ EV_SHOT,EV_HIT,EV_HURT,EV_BOOM,EV_NADE,EV_LINE,EV_WAVE,EV_DOWN,EV_R
 struct Civ{ bool used=false,alive=false; u8 look=0; V3 pos,vel; float yaw=0,phase=0,speed=4,hp=40,deathT=0,rep=0,size=1; std::vector<V3> path; size_t pi=0; };
 struct Ev{ u8 t=0; u8 a=255,b=255; int i=0; V3 p,q; };
 enum LineT{ LN_CONTACT,LN_SHIFT,LN_RELOAD,LN_KILL,LN_DOWN,LN_REVIVE,LN_CLEAR,LN_WAVE,LN_NADE,LN_HEAVY,LN_PATROLOK,LN_LOWAMMO,LN_COUNT };
-const char* lineText(int ty,int sp,int va,int sec,int kind=0); extern const char* SECTOR[4]; extern const char* SQUADNAMES[4]; const char* bulletin(int w,bool steel=false);
+const char* lineText(int ty,int sp,int va,int sec,int kind=0); extern const char* SECTOR[4]; extern const char* SQUADNAMES[4]; const char* bulletinFlags(int map,int w); const char* bulletin(int w,bool steel=false);
 struct Nade{ V3 p,v; float t; int from; bool live; float rot; };
 struct Sim{
   World*w=nullptr; bool host=true; int mode=0; int diff=1; int me=0; std::vector<Soldier> s; std::vector<Ev> ev; std::vector<Nade> nades; std::vector<float> barrelHp; Rng rng{99}; float time=0;

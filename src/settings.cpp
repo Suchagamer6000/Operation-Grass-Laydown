@@ -2,7 +2,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
-const char* PRESETS[6]={"Potato","Low","Medium","High","Ultra","Custom"}; const char* LOOKS[4]={"Modern '07","Gritty '45","Classic Glow","Neutral"}; const char* FOGS[4]={"Thin","Dynamic weather","Heavy","Custom"}; const char* DIFFS[4]={"Recruit","Regular","Hardened","Veteran"};
+const char* PRESETS[6]={"Potato","Low","Medium","High","Ultra","Custom"}; const char* LOOKS[4]={"War, 2008","Gritty '45","Classic Glow","Full colour"}; const char* FOGS[4]={"Thin","Dynamic weather","Heavy","Custom"}; const char* DIFFS[4]={"Recruit","Regular","Hardened","Veteran"};
 void Settings::applyPreset(int p){ preset=p; if(p>4)return; const float rd[]={80,120,190,280,360},rs[]={.7f,.85f,1,1,1}; const int tx[]={128,256,512,512,512},sh[]={0,1,2,3,3},sr[]={512,1024,1024,1536,3072},gr[]={0,1,2,3,4}; renderDist=rd[p];resScale=rs[p];texSize=tx[p];shadow=sh[p];shadowRes=sr[p];grass=gr[p];trees=p>1?2:p; normalMaps=p>=2;ssao=p>=2;bloom=p>=1;fxaa=p>=2;shafts=p>=3;soft=p>=2;dof=p>=2;msaa=p==4?4:0;aniso=p<2?1:p==2?4:8;lod=p<2?0:p==2?1:2; }
 #define FIELDS(X) X(preset)X(look)X(renderDist)X(fog)X(fogDensity)X(texSize)X(shadow)X(shadowRes)X(grass)X(trees)X(msaa)X(aniso)X(lod)X(resScale)X(normalMaps)X(ssao)X(bloom)X(fxaa)X(shafts)X(soft)X(dof)X(occlusion)X(vsync)X(fullscreen)X(width)X(height)X(fpsCap)X(showPerf)X(sens)X(adsSens)X(fov)X(volume)X(invertY)X(grain)X(subtitles)X(toggleAds)X(difficulty)X(campaign)
 void Settings::save(const std::string&f)const{ std::ofstream o(f);

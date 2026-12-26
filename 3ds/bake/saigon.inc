@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------- map three: Highway 1, north of Saigon, 29 April 1975. A raised road, a ditch down each side, and a basic barricade.
-void MapB::saigon(){ L={norm(V3(-.46f,.36f,.76f)),V3(1.12f,.78f,.48f),V3(.48f,.47f,.49f),V3(.64f,.53f,.42f),.0088f};
+void MapB::saigon(){ L={norm(V3(-.46f,.36f,.76f)),V3(1.50f,1.02f,.62f),V3(.33f,.37f,.43f),V3(.60f,.50f,.41f),.0070f};
   terrain([&](float x,float z){ float a=fabsf(x); float n=(fbm(x*.05f+21,z*.05f+4,41,3)-.5f); float h=n*1.3f*sstep(11,24,a); float dike=std::max(1-fabsf(fmodf(z+200,22.f)-11.f)*.5f,0.f); h+=.34f*dike*sstep(13,17,a); if(a<=4.01f)h=.5f; else if(a<10.f){ float t=a<6?(a-4)/2:a>8?(10-a)/2:1; float top=a<6?.5f:0; h=lerp(top,-1.15f+.12f*sinf(z*.21f+(x>0?2:0)),t); } return h; },64);
   auto P=[&](float x,float z){return V3(x,hz(x,z),z);}; const float R=.5f; V3 W(1,1,1);
   // the barricade: sandbags, drums, planks, whatever was on the truck

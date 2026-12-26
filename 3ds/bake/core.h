@@ -25,11 +25,13 @@ struct Hi{ std::vector<Vtx> v; Idx i; float cs=.03f; std::unordered_map<u64,std:
   void add(const std::vector<Vtx>&V,const Idx&I,const M4&m=ident(),int forceBone=-1); void build(float cell);
   static u64 key(int x,int y,int z){return ((u64)(x+4096)<<40)|((u64)(y+4096)<<20)|(u64)(z+4096);}
   bool nearest(V3 p,V3 n,float maxd,u32&tri,V3&bc,float&d)const; V3 color(u32 tri,V3 bc,float&a)const; V3 normal(u32 tri,V3 bc)const; };
+extern thread_local float gHit[4]; /* what was under the brush: layer, edge, openness */
 struct Lo{ std::vector<V3> p,n; std::vector<float> u,v; std::vector<u8> b0,b1; std::vector<float> w; Idx i; };
 Lo shrinkWrap(const Hi&h,float voxel,float fat,int tris,float close=0);     // closed skin around any triangle soup, simplified
 Lo decimate(const Hi&h,int tris,float err=.5f);                // keep the original surfaces
 void weld(Lo&m,float eps); void normals(Lo&m,float creaseCos);
 Idx lod(const Lo&m,int tris);
+void cacheOrder(u32*I,size_t n,size_t nv); // same triangles, in the order that lets the chip reuse the corners it has just worked out
 void unwrap(std::vector<Lo*> m,int size,int pad);              // one shared atlas, uv 0..1, v down
 void project(const std::vector<Lo*>&m,const std::vector<const Hi*>&h,Img&out,float maxd,const std::function<V3(V3 c,V3 p,V3 n)>&grade);
 void skin(Lo&m,const Hi&h);
